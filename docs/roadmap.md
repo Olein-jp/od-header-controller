@@ -17,5 +17,6 @@ WordPress 7.2 正式版と実機ブラウザーの再検証を優先する。続
 IntersectionObserver による状態切り替え、他ブロックへの状態提供、ロゴや複数ヘッダーの切り替え、プリセット、GitHub 経由の自動更新を段階的に検討する。
 
 - [セクション通過によるスクロール状態の設計](section-scroll-trigger.md)（#8）
+- [GitHub Releases 経由の更新の設計](github-release-updates.md)（#9）
 
 全体の要件は [開発仕様書](specification.md) に記載している。
