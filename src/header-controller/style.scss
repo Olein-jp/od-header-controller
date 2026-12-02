@@ -80,22 +80,22 @@
 		color: var(--od-hc-color);
 	}
 
-	@each $edge in top, bottom {
+	@each $property in padding-top, padding-bottom, box-shadow {
 
 		&[data-position]:not([data-scroll-state="scrolled"]) {
-			--od-hc-padding-#{$edge}: var(--od-hc-initial-padding-#{$edge});
+			--od-hc-#{$property}: var(--od-hc-initial-#{$property});
 		}
 
 		&[data-scroll-state="scrolled"] {
-			--od-hc-padding-#{$edge}: var(--od-hc-scrolled-padding-#{$edge}, var(--od-hc-initial-padding-#{$edge}));
+			--od-hc-#{$property}: var(--od-hc-scrolled-#{$property}, var(--od-hc-initial-#{$property}));
 		}
 
-		&.od-hc-appearance[data-od-hc-preview~="padding-#{$edge}"],
-		&.od-hc-appearance[data-od-hc-initial~="padding-#{$edge}"]:not([data-scroll-state="scrolled"]),
-		&[data-od-hc-initial~="padding-#{$edge}"]:not([data-scroll-state="scrolled"]) > .od-hc-positioner.od-hc-appearance,
-		&.od-hc-appearance[data-od-hc-scrolled~="padding-#{$edge}"][data-scroll-state="scrolled"],
-		&[data-od-hc-scrolled~="padding-#{$edge}"][data-scroll-state="scrolled"] > .od-hc-positioner.od-hc-appearance {
-			padding-#{$edge}: var(--od-hc-padding-#{$edge});
+		&.od-hc-appearance[data-od-hc-preview~="#{$property}"],
+		&.od-hc-appearance[data-od-hc-initial~="#{$property}"]:not([data-scroll-state="scrolled"]),
+		&[data-od-hc-initial~="#{$property}"]:not([data-scroll-state="scrolled"]) > .od-hc-positioner.od-hc-appearance,
+		&.od-hc-appearance[data-od-hc-scrolled~="#{$property}"][data-scroll-state="scrolled"],
+		&[data-od-hc-scrolled~="#{$property}"][data-scroll-state="scrolled"] > .od-hc-positioner.od-hc-appearance {
+			#{$property}: var(--od-hc-#{$property});
 		}
 	}
 

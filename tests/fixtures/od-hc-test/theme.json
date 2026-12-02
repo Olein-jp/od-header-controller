@@ -9,6 +9,11 @@
 				{ "slug": "contrast", "name": "Contrast", "color": "#222222" }
 			]
 		},
+		"shadow": {
+			"presets": [
+				{ "slug": "header-test", "name": "Header test shadow", "shadow": "0px 4px 8px rgba(0, 0, 0, 0.3)" }
+			]
+		},
 		"layout": { "contentSize": "620px", "wideSize": "1100px" }
 	},
 	"styles": {

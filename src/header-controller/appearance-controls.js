@@ -4,9 +4,10 @@ import {
 	ColorPalette,
 	PanelBody,
 	RangeControl,
+	SelectControl,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { colorValue } from './settings';
+import { colorValue, shadowValue } from './settings';
 
 function AppearanceColor( { isBackground, label, value, onChange, settings } ) {
 	const [ custom, theme, defaults, disableCustom ] = settings;
@@ -92,6 +93,47 @@ function AppearanceRange( { label, value, onChange, max, help } ) {
 	);
 }
 
+function AppearanceShadow( { value, onChange } ) {
+	const [ custom, theme, defaults, useDefaults ] = useSettings(
+		'shadow.presets.custom',
+		'shadow.presets.theme',
+		'shadow.presets.default',
+		'shadow.defaultPresets'
+	);
+	const options = new Map( [
+		[ '', __( 'Reset shadow', 'od-header-controller' ) ],
+		[ 'none', __( 'No shadow', 'od-header-controller' ) ],
+	] );
+
+	for ( const preset of [
+		...( custom ?? [] ),
+		...( theme ?? [] ),
+		...( useDefaults !== false ? ( defaults ?? [] ) : [] ),
+	] ) {
+		const key = `preset:${ preset.slug }`;
+		if ( shadowValue( key ) && ! options.has( key ) ) {
+			options.set( key, preset.name );
+		}
+	}
+	if ( shadowValue( value ) && ! options.has( value ) ) {
+		options.set( value, value.slice( 'preset:'.length ) );
+	}
+
+	return (
+		<SelectControl
+			__next40pxDefaultSize
+			__nextHasNoMarginBottom
+			label={ __( 'Shadow', 'od-header-controller' ) }
+			value={ shadowValue( value ) ? value : '' }
+			options={ Array.from( options, ( [ key, label ] ) => ( {
+				value: key,
+				label,
+			} ) ) }
+			onChange={ ( key ) => onChange( key || undefined ) }
+		/>
+	);
+}
+
 export default function AppearanceControls( { title, value, onChange } ) {
 	const settings = useSettings(
 		'color.palette.custom',
@@ -169,6 +211,10 @@ export default function AppearanceControls( { title, value, onChange } ) {
 						update( 'paddingBottom', padding )
 					}
 					max={ 100 }
+				/>
+				<AppearanceShadow
+					value={ value.shadow }
+					onChange={ ( shadow ) => update( 'shadow', shadow ) }
 				/>
 			</div>
 		</PanelBody>

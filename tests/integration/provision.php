@@ -109,6 +109,14 @@ $padding  = array(
 	'initialAppearance'  => array( 'paddingTop' => 30, 'paddingBottom' => 18 ),
 	'scrolledAppearance' => array( 'paddingTop' => 0 ),
 );
+$shadow   = array(
+	'positionType'       => 'fixed',
+	'overlayContent'     => true,
+	'zIndex'             => 100,
+	'scrollStateEnabled' => true,
+	'initialAppearance'  => array( 'shadow' => 'preset:natural' ),
+);
+$shadow_preset = 'od-hc-test' === get_stylesheet() ? 'header-test' : 'deep';
 $cases    = array(
 	'default'          => od_hc_fixture_wrapper( array(), $header ),
 	'sticky'           => od_hc_fixture_wrapper( array( 'positionType' => 'sticky', 'zIndex' => 100 ), $header ),
@@ -124,6 +132,8 @@ $cases    = array(
 		),
 	'padding-fixed'    => od_hc_fixture_wrapper( array( 'positionType' => 'fixed' ) + $padding, $header ),
 	'padding-sticky'   => od_hc_fixture_wrapper( array( 'positionType' => 'sticky' ) + $padding, $header ),
+	'shadow'           => od_hc_fixture_wrapper( array( 'scrolledAppearance' => array( 'shadow' => 'preset:' . $shadow_preset ) ) + $shadow, $header ),
+	'shadow-inherit'   => od_hc_fixture_wrapper( $shadow, $header ),
 	'anchor-offset'    => od_hc_fixture_wrapper(
 		array( 'positionType' => 'fixed', 'zIndex' => 100, 'overlayContent' => true, 'targetOffsetEnabled' => true ),
 		$header

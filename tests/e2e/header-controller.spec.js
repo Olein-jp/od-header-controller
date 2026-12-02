@@ -357,7 +357,29 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 		'rgba(0, 0, 0, 0)'
 	);
 
-	const padding = page.getByRole( 'group', { name: 'Top padding (px)' } );
+	const themeShadow = process.env.OD_HC_TEST_THEME === 'od-hc-test';
+	const firstShadow = page.getByLabel( 'Shadow', { exact: true } );
+	await firstShadow.selectOption(
+		themeShadow ? 'preset:header-test' : 'preset:natural'
+	);
+	const initialShadow = themeShadow ? /0px 4px 8px/ : /6px 6px 9px/;
+	await expect( editorBlock ).toHaveCSS( 'box-shadow', initialShadow );
+
+	await page.getByRole( 'button', { name: 'Scrolled Appearance' } ).click();
+	const scrolledShadow = page.getByLabel( 'Shadow', { exact: true } ).last();
+	await scrolledShadow.selectOption( 'none' );
+	await expect( editorBlock ).toHaveCSS( 'box-shadow', 'none' );
+	await scrolledShadow.selectOption( '' );
+	await expect( editorBlock ).toHaveCSS( 'box-shadow', initialShadow );
+	await scrolledShadow.selectOption( 'preset:deep' );
+	await expect( editorBlock ).toHaveCSS( 'box-shadow', /12px 12px 50px/ );
+
+	await page.getByRole( 'button', { name: 'Preview State' } ).click();
+	await page.getByText( 'Initial', { exact: true } ).click();
+
+	const padding = page
+		.getByRole( 'group', { name: 'Top padding (px)' } )
+		.first();
 	await padding.getByRole( 'spinbutton' ).fill( '24' );
 	await expect( editorBlock ).toHaveCSS( 'padding-top', '24px' );
 	await padding.getByRole( 'button', { name: 'Reset value' } ).click();
@@ -411,6 +433,8 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 			wrapper.attributes.responsivePosition.mobile,
 			wrapper.attributes.hideOnScroll,
 			wrapper.attributes.initialAppearance.paddingTop,
+			wrapper.attributes.initialAppearance.shadow,
+			wrapper.attributes.scrolledAppearance.shadow,
 		];
 	} );
 	expect( saved ).toEqual( [
@@ -422,6 +446,10 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 		{ position: 'default', offset: '12px' },
 		true,
 		24,
+		process.env.OD_HC_TEST_THEME === 'od-hc-test'
+			? 'preset:header-test'
+			: 'preset:natural',
+		'preset:deep',
 	] );
 } );
 
@@ -705,3 +733,38 @@ for ( const mode of [ 'fixed', 'sticky' ] ) {
 		await expect( root ).toHaveAttribute( 'data-test-state-changes', '2' );
 	} );
 }
+
+test( 'applies and inherits preset shadows without changing the inner shadow or mobile navigation', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 720 } );
+	const host = page.locator( '.od-hc-positioner' );
+	const row = page.locator( '.od-hc-test-row' );
+	const scrolledShadow =
+		process.env.OD_HC_TEST_THEME === 'od-hc-test'
+			? /0px 4px 8px/
+			: /12px 12px 50px/;
+
+	await page.goto( fixture( 'shadow' ) );
+	await expect( host ).toHaveCSS( 'box-shadow', /6px 6px 9px/ );
+	await row.evaluate( ( node ) => {
+		node.style.boxShadow = 'rgb(0, 0, 0) 1px 2px 3px';
+	} );
+	await page.evaluate( () => window.scrollTo( 0, 80 ) );
+	await expect( host ).toHaveCSS( 'box-shadow', scrolledShadow );
+	await expect( row ).toHaveCSS( 'box-shadow', /1px 2px 3px/ );
+	await page.getByRole( 'button', { name: 'Open menu' } ).focus();
+	await page.keyboard.press( 'Enter' );
+	const dialog = page.getByRole( 'dialog' );
+	await expect( dialog ).toBeVisible();
+	await page.keyboard.press( 'Escape' );
+	await expect( dialog ).toBeHidden();
+
+	await page.goto( fixture( 'shadow-inherit' ) );
+	await page.evaluate( () => window.scrollTo( 0, 80 ) );
+	await expect( page.locator( rootSelector ) ).toHaveAttribute(
+		'data-scroll-state',
+		'scrolled'
+	);
+	await expect( host ).toHaveCSS( 'box-shadow', /6px 6px 9px/ );
+} );

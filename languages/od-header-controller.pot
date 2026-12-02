@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-02T05:08:19+00:00\n"
+"POT-Creation-Date: 2026-12-02T05:14:21+00:00\n"
 "Project-Id-Version: OD Header Controller 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/od-header-controller\n"
 "X-Domain: od-header-controller\n"
@@ -39,103 +39,115 @@ msgstr ""
 msgid "https://olein-design.com"
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:15
+#: src/header-controller/appearance-controls.js:16
 msgid "Custom palette"
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:18
+#: src/header-controller/appearance-controls.js:19
 msgid "Theme palette"
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:20
+#: src/header-controller/appearance-controls.js:21
 msgid "Default palette"
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:57
+#: src/header-controller/appearance-controls.js:58
 msgid "Transparent"
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:65
+#: src/header-controller/appearance-controls.js:66
 msgid "Reset color"
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:89
+#: src/header-controller/appearance-controls.js:90
 msgid "Reset value"
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:117
+#: src/header-controller/appearance-controls.js:104
+msgid "Reset shadow"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:105
+msgid "No shadow"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:126
+msgid "Shadow"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:159
 msgid "A background set on an inner block can cover this background. Inner text and link colors take precedence."
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:124
+#: src/header-controller/appearance-controls.js:166
 msgid "Background color"
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:130
+#: src/header-controller/appearance-controls.js:172
 msgid "Background opacity (%)"
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:141
+#: src/header-controller/appearance-controls.js:183
 msgid "Text color"
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:147
+#: src/header-controller/appearance-controls.js:189
 msgid "Backdrop blur (px)"
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:151
+#: src/header-controller/appearance-controls.js:193
 msgid "Backdrop blur is visible through a transparent or partly transparent background."
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:157
+#: src/header-controller/appearance-controls.js:199
 msgid "Top padding (px)"
 msgstr ""
 
-#: src/header-controller/appearance-controls.js:163
+#: src/header-controller/appearance-controls.js:205
 msgid "Bottom padding (px)"
 msgstr ""
 
-#: src/header-controller/edit.js:61
+#: src/header-controller/edit.js:62
 msgid "Preview State"
 msgstr ""
 
-#: src/header-controller/edit.js:64
+#: src/header-controller/edit.js:65
 msgid "Initial"
 msgstr ""
 
-#: src/header-controller/edit.js:69
+#: src/header-controller/edit.js:70
 msgid "Scrolled"
 msgstr ""
 
-#: src/header-controller/edit.js:83
+#: src/header-controller/edit.js:84
 msgid "Scroll State"
 msgstr ""
 
-#: src/header-controller/edit.js:88
+#: src/header-controller/edit.js:89
 msgid "Enable Scroll State"
 msgstr ""
 
-#: src/header-controller/edit.js:102
+#: src/header-controller/edit.js:103
 msgid "Scroll threshold (px)"
 msgstr ""
 
-#: src/header-controller/edit.js:119
+#: src/header-controller/edit.js:120
 msgid "Initial Appearance"
 msgstr ""
 
-#: src/header-controller/edit.js:128
+#: src/header-controller/edit.js:129
 msgid "Scrolled Appearance"
 msgstr ""
 
-#: src/header-controller/edit.js:138
+#: src/header-controller/edit.js:139
 msgid "Transition"
 msgstr ""
 
-#: src/header-controller/edit.js:144
+#: src/header-controller/edit.js:145
 msgid "Enable transition"
 msgstr ""
 
-#: src/header-controller/edit.js:159
+#: src/header-controller/edit.js:160
 msgid "Duration (ms)"
 msgstr ""
 

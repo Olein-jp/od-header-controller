@@ -47,6 +47,22 @@ function bounded_integer( $value, $max, $min = 0 ) {
 }
 
 /**
+ * 保存した影の参照を CSS の値に変換する。
+ *
+ * @param mixed $shadow 影の設定.
+ * @return string|null
+ */
+function shadow_value( $shadow ) {
+	if ( 'none' === $shadow ) {
+		return 'none';
+	}
+	if ( is_string( $shadow ) && preg_match( '/\Apreset:([a-z0-9_-]+)\z/', $shadow, $matches ) ) {
+		return 'var(--wp--preset--shadow--' . $matches[1] . ')';
+	}
+	return null;
+}
+
+/**
  * 外観設定を CSS 変数名と値の組へ変換する。
  *
  * @param array $appearance 保存されている設定.
@@ -66,6 +82,7 @@ function appearance_values( $appearance ) {
 			'backdrop-blur'      => null === $blur ? null : $blur . 'px',
 			'padding-top'        => null === $top ? null : $top . 'px',
 			'padding-bottom'     => null === $bottom ? null : $bottom . 'px',
+			'box-shadow'         => shadow_value( $appearance['shadow'] ?? null ),
 		),
 		static function ( $value ) {
 			return null !== $value && '' !== $value;
@@ -191,7 +208,7 @@ function render_header( $attributes, $content ) {
 		'initial'  => $initial,
 		'scrolled' => $scrolled + $initial,
 	) as $state => $values ) {
-		$properties = array_intersect( array( 'background-color', 'color', 'padding-top', 'padding-bottom' ), array_keys( $values ) );
+		$properties = array_intersect( array( 'background-color', 'color', 'padding-top', 'padding-bottom', 'box-shadow' ), array_keys( $values ) );
 		if ( $properties && ( 'initial' === $state || $scroll_enabled ) ) {
 			$root->set_attribute( 'data-od-hc-' . $state, implode( ' ', $properties ) );
 		}

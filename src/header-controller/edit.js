@@ -39,6 +39,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		parseInt( style[ '--od-hc-blur' ], 10 ) > 0 && 'blur',
 		style[ '--od-hc-padding-top' ] && 'padding-top',
 		style[ '--od-hc-padding-bottom' ] && 'padding-bottom',
+		style[ '--od-hc-box-shadow' ] && 'box-shadow',
 	].filter( Boolean );
 	const blockProps = useBlockProps( {
 		className: appearance.length ? 'od-hc-appearance' : undefined,

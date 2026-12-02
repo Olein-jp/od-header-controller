@@ -19,6 +19,17 @@ export function colorValue( color ) {
 	}
 }
 
+export function shadowValue( shadow ) {
+	if ( shadow === 'none' ) {
+		return 'none';
+	}
+	const preset =
+		typeof shadow === 'string' && shadow.match( /^preset:([a-z0-9_-]+)$/ );
+	if ( preset ) {
+		return `var(--wp--preset--shadow--${ preset[ 1 ] })`;
+	}
+}
+
 export function boundedNumber( value, max ) {
 	return Number.isInteger( value ) && value >= 0 && value <= max
 		? value
@@ -47,6 +58,8 @@ export function previewAppearance( initial, scrolled = {} ) {
 
 	return {
 		'--od-hc-background': background,
+		'--od-hc-box-shadow':
+			shadowValue( scrolled.shadow ) ?? shadowValue( initial.shadow ),
 		'--od-hc-color': color,
 		'--od-hc-opacity': opacity === undefined ? undefined : `${ opacity }%`,
 		'--od-hc-blur': blur === undefined ? undefined : `${ blur }px`,

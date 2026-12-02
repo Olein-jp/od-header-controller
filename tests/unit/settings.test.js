@@ -2,6 +2,7 @@ import {
 	boundedNumber,
 	colorValue,
 	previewAppearance,
+	shadowValue,
 } from '../../src/header-controller/settings';
 
 describe( 'appearance settings', () => {
@@ -28,6 +29,24 @@ describe( 'appearance settings', () => {
 		).toBeUndefined();
 	} );
 
+	it( 'accepts shadow presets and explicit none', () => {
+		expect( shadowValue( 'preset:theme-shadow' ) ).toBe(
+			'var(--wp--preset--shadow--theme-shadow)'
+		);
+		expect( shadowValue( 'none' ) ).toBe( 'none' );
+		expect( shadowValue( 'preset:invalid;important' ) ).toBeUndefined();
+		expect(
+			previewAppearance( { shadow: 'preset:deep' }, {} )[
+				'--od-hc-box-shadow'
+			]
+		).toBe( 'var(--wp--preset--shadow--deep)' );
+		expect(
+			previewAppearance( { shadow: 'preset:deep' }, { shadow: 'none' } )[
+				'--od-hc-box-shadow'
+			]
+		).toBe( 'none' );
+	} );
+
 	it( 'falls back independently per property and preserves explicit zero', () => {
 		expect(
 			previewAppearance(
@@ -42,6 +61,7 @@ describe( 'appearance settings', () => {
 			)
 		).toEqual( {
 			'--od-hc-background': 'var(--wp--preset--color--base)',
+			'--od-hc-box-shadow': undefined,
 			'--od-hc-opacity': '0%',
 			'--od-hc-color': undefined,
 			'--od-hc-blur': '12px',
