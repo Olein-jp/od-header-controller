@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-02T04:49:36+00:00\n"
+"POT-Creation-Date: 2026-12-02T04:52:56+00:00\n"
 "Project-Id-Version: OD Header Controller 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/od-header-controller\n"
 "X-Domain: od-header-controller\n"
@@ -172,7 +172,7 @@ msgid "Each width inherits the base settings for fields left unset. Placement, s
 msgstr ""
 
 #: src/header-controller/position-controls.js:105
-#: src/header-controller/position-controls.js:188
+#: src/header-controller/position-controls.js:189
 msgid "Position type"
 msgstr ""
 
@@ -184,48 +184,56 @@ msgstr ""
 msgid "Override offset"
 msgstr ""
 
-#: src/header-controller/position-controls.js:183
+#: src/header-controller/position-controls.js:184
 msgid "Position"
 msgstr ""
 
-#: src/header-controller/position-controls.js:198
+#: src/header-controller/position-controls.js:199
 msgid "Open the front end to check placement. Ancestor layout and overflow can affect positioning."
 msgstr ""
 
-#: src/header-controller/position-controls.js:206
+#: src/header-controller/position-controls.js:207
 msgid "Placement"
 msgstr ""
 
-#: src/header-controller/position-controls.js:214
+#: src/header-controller/position-controls.js:215
 msgid "Top"
 msgstr ""
 
-#: src/header-controller/position-controls.js:221
+#: src/header-controller/position-controls.js:222
 msgid "Bottom"
 msgstr ""
 
-#: src/header-controller/position-controls.js:244
+#: src/header-controller/position-controls.js:245
 msgid "Z-index"
 msgstr ""
 
-#: src/header-controller/position-controls.js:248
+#: src/header-controller/position-controls.js:249
 msgid "Try 100 if the header appears beneath other content."
 msgstr ""
 
-#: src/header-controller/position-controls.js:274
+#: src/header-controller/position-controls.js:275
 msgid "Reset z-index"
 msgstr ""
 
-#: src/header-controller/position-controls.js:284
+#: src/header-controller/position-controls.js:285
 msgid "Overlay Content"
 msgstr ""
 
-#: src/header-controller/position-controls.js:297
+#: src/header-controller/position-controls.js:298
 msgid "Keep anchors and focus visible"
 msgstr ""
 
-#: src/header-controller/position-controls.js:301
+#: src/header-controller/position-controls.js:302
 msgid "Scroll covered anchor links, skip-link destinations, and keyboard focus below this fixed header."
+msgstr ""
+
+#: src/header-controller/position-controls.js:316
+msgid "Hide when scrolling down"
+msgstr ""
+
+#: src/header-controller/position-controls.js:320
+msgid "The header returns when scrolling up or reaching the top. It stays visible while it has keyboard focus or its navigation menu is open."
 msgstr ""
 
 #: src/header-controller/block.json

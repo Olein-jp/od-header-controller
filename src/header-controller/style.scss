@@ -102,15 +102,44 @@
 		}
 	}
 
+	// フォーカス移動を受け取れる状態を保ち、フォーカス中は即座に表示する。
+	&.od-hc-appearance[data-od-hc-direction-hidden]:not(:focus-within, :has(.wp-block-navigation__responsive-container.is-menu-open)),
+	&[data-od-hc-direction-hidden]:not(:focus-within, :has(.wp-block-navigation__responsive-container.is-menu-open)) > .od-hc-positioner.od-hc-appearance {
+		opacity: 0;
+		pointer-events: none;
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
+
+		&[data-od-hc-transition] {
+			--od-hc-appearance-transition: background-color var(--od-hc-transition-duration) ease, color var(--od-hc-transition-duration) ease;
+		}
+
+		&[data-od-hc-direction-active] {
+			--od-hc-direction-transition: opacity 160ms ease;
+		}
+
+		&[data-od-hc-direction-active]:is(:focus-within, :has(.wp-block-navigation__responsive-container.is-menu-open)) {
+			--od-hc-direction-transition: opacity 0ms;
+		}
+
+		&.od-hc-appearance[data-od-hc-direction-active],
+		&[data-od-hc-direction-active] > .od-hc-positioner.od-hc-appearance {
+			transition: var(--od-hc-direction-transition);
+		}
 
 		&.od-hc-appearance[data-od-hc-transition],
 		&[data-od-hc-transition] > .od-hc-positioner.od-hc-appearance {
-			transition: background-color var(--od-hc-transition-duration) ease, color var(--od-hc-transition-duration) ease;
+			transition: var(--od-hc-appearance-transition);
 
 			&::before {
 				transition: backdrop-filter var(--od-hc-transition-duration) ease;
 			}
+		}
+
+		&.od-hc-appearance[data-od-hc-transition][data-od-hc-direction-active],
+		&[data-od-hc-transition][data-od-hc-direction-active] > .od-hc-positioner.od-hc-appearance {
+			transition: var(--od-hc-appearance-transition), var(--od-hc-direction-transition);
 		}
 	}
 

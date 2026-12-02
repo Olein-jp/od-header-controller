@@ -334,6 +334,9 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 		.getByLabel( 'Position type', { exact: true } )
 		.selectOption( 'fixed' );
 	await page.getByLabel( 'Enable Scroll State', { exact: true } ).check();
+	await page
+		.getByLabel( 'Hide when scrolling down', { exact: true } )
+		.check();
 	await expect( editorBlock ).not.toHaveCSS( 'position', 'fixed' );
 	const stylesTab = page
 		.getByRole( 'region', { name: 'Editor settings' } )
@@ -396,6 +399,7 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 			wrapper.attributes.initialAppearance.backgroundColor.type,
 			wrapper.attributes.preview,
 			wrapper.attributes.responsivePosition.mobile,
+			wrapper.attributes.hideOnScroll,
 		];
 	} );
 	expect( saved ).toEqual( [
@@ -405,6 +409,7 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 		'transparent',
 		undefined,
 		{ position: 'default', offset: '12px' },
+		true,
 	] );
 } );
 
@@ -560,4 +565,76 @@ test( 'inherits each unset responsive field and moves the appearance with the ac
 	await expect
 		.poll( async () => ( await root.boundingBox() ).height )
 		.toBe( 0 );
+} );
+
+test( 'hides opted-in headers on downward scroll and restores them on upward scroll', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'no-preference' } );
+	await page.goto( fixture( 'direction' ) );
+	const fixed = page.locator( '.od-hc-direction-fixed' );
+	const host = fixed.locator( '.od-hc-positioner' );
+	const sticky = page.locator( '.od-hc-direction-sticky' );
+	const passive = page.locator(
+		'.od-hc-direction-passive .od-hc-positioner'
+	);
+
+	await expect( host ).toHaveCSS( 'opacity', '1' );
+	await expect( host ).toHaveCSS(
+		'transition-duration',
+		'0.3s, 0.3s, 0.16s'
+	);
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await expect( host ).toHaveCSS( 'transition-duration', '0s' );
+
+	await page.evaluate( () => window.scrollTo( 0, 400 ) );
+	await expect( host ).toHaveCSS( 'opacity', '0' );
+	await expect( sticky ).toHaveCSS( 'opacity', '0' );
+	await expect( passive ).toHaveCSS( 'opacity', '1' );
+	await expect( fixed ).toHaveAttribute( 'data-scroll-state', 'scrolled' );
+
+	await page.evaluate( () => window.scrollTo( 0, 350 ) );
+	await expect( host ).toHaveCSS( 'opacity', '1' );
+	await expect( sticky ).toHaveCSS( 'opacity', '1' );
+	await expect( fixed ).toHaveAttribute( 'data-scroll-state', 'scrolled' );
+
+	await page.evaluate( () => window.scrollTo( 0, 450 ) );
+	await expect( host ).toHaveCSS( 'opacity', '0' );
+	await expect( sticky ).toHaveCSS( 'opacity', '0' );
+	await page.setViewportSize( { width: 390, height: 720 } );
+	await expect( sticky ).toHaveAttribute( 'data-position', 'default' );
+	await expect( sticky ).toHaveCSS( 'opacity', '1' );
+	await page.evaluate( () => window.scrollTo( 0, 0 ) );
+	await expect( host ).toHaveCSS( 'opacity', '1' );
+	await expect( fixed ).toHaveAttribute( 'data-scroll-state', 'initial' );
+} );
+
+test( 'keeps a direction-controlled header visible during keyboard focus and navigation', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 390, height: 720 } );
+	await page.goto( fixture( 'direction' ) );
+	const host = page.locator( '.od-hc-direction-fixed .od-hc-positioner' );
+	const opener = page.getByRole( 'button', { name: 'Open menu' } );
+	await page.evaluate( () => window.scrollTo( 0, 200 ) );
+	await expect( host ).toHaveCSS( 'opacity', '0' );
+	await opener.focus();
+	await expect( opener ).toBeFocused();
+	await expect( host ).toHaveCSS( 'opacity', '1' );
+	await page.evaluate( () => window.scrollTo( 0, 300 ) );
+	await expect
+		.poll( () => page.evaluate( () => window.scrollY ) )
+		.toBe( 300 );
+	await expect( host ).toHaveCSS( 'opacity', '1' );
+
+	await page.keyboard.press( 'Enter' );
+	const dialog = page.getByRole( 'dialog' );
+	await expect( dialog ).toBeVisible();
+	await page.evaluate( () => window.scrollTo( 0, 400 ) );
+	await expect( dialog ).toBeVisible();
+	await expect( host ).toHaveCSS( 'opacity', '1' );
+	await page.keyboard.press( 'Escape' );
+	await expect( dialog ).toBeHidden();
+	await expect( opener ).toBeFocused();
+	await expect( host ).toHaveCSS( 'opacity', '1' );
 } );

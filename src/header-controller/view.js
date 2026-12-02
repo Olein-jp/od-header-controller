@@ -6,6 +6,9 @@ const topHeaders = [];
 const targetHeaders = [];
 const adminBar = document.getElementById( 'wpadminbar' );
 const observedHeaders = new Map();
+const openMenuSelector =
+	'.wp-block-navigation__responsive-container.is-menu-open';
+let previousScrollY = Math.max( 0, window.scrollY );
 let refreshScrollTarget;
 const observer =
 	typeof window.ResizeObserver === 'function'
@@ -61,6 +64,26 @@ function updateScroll() {
 	}
 }
 
+function updateScrollDirection() {
+	const y = Math.max( 0, window.scrollY );
+	if ( y === previousScrollY ) {
+		return;
+	}
+	const scrollingDown = y > previousScrollY;
+	previousScrollY = y;
+
+	for ( const { root } of directionHeaders ) {
+		if ( root.hasAttribute( 'data-od-hc-direction-active' ) ) {
+			const hide =
+				scrollingDown &&
+				y > 0 &&
+				! root.contains( root.ownerDocument.activeElement ) &&
+				! root.querySelector( openMenuSelector );
+			root.toggleAttribute( 'data-od-hc-direction-hidden', hide );
+		}
+	}
+}
+
 function refreshGeometry() {
 	updateScroll();
 	for ( const { root, positioner } of topHeaders ) {
@@ -104,6 +127,15 @@ const headers = Array.from( document.querySelectorAll( selector ), ( root ) => {
 		adjustsTargets: root.hasAttribute( 'data-od-hc-target-offset' ),
 	};
 } );
+
+const directionHeaders = headers.filter( ( { root } ) =>
+	root.hasAttribute( 'data-od-hc-hide-on-scroll' )
+);
+for ( const { root } of directionHeaders ) {
+	root.addEventListener( 'focusin', () => {
+		root.removeAttribute( 'data-od-hc-direction-hidden' );
+	} );
+}
 
 const hasResponsiveHeaders = headers.some( ( header ) => header.responsive );
 const mobile = hasResponsiveHeaders
@@ -172,6 +204,15 @@ function refreshViewport() {
 				position === 'fixed' &&
 				placement === 'top';
 
+			if ( root.hasAttribute( 'data-od-hc-hide-on-scroll' ) ) {
+				const active =
+					position === 'sticky' || ( position === 'fixed' && ready );
+				root.toggleAttribute( 'data-od-hc-direction-active', active );
+				if ( ! active ) {
+					root.removeAttribute( 'data-od-hc-direction-hidden' );
+				}
+			}
+
 			root.toggleAttribute( 'data-od-hc-ready', ready );
 			if ( ! reservesSpace ) {
 				root.style.removeProperty( '--od-hc-header-height' );
@@ -221,7 +262,7 @@ if ( watchesAdminBar || refreshScrollTarget ) {
 	window.addEventListener( 'resize', refreshGeometry );
 }
 
-if ( scrollHeaders.length || watchesAdminBar ) {
+if ( scrollHeaders.length || watchesAdminBar || directionHeaders.length ) {
 	let frame;
 	window.addEventListener(
 		'scroll',
@@ -230,6 +271,9 @@ if ( scrollHeaders.length || watchesAdminBar ) {
 				frame = window.requestAnimationFrame( () => {
 					frame = undefined;
 					updateScroll();
+					if ( directionHeaders.length ) {
+						updateScrollDirection();
+					}
 				} );
 			}
 		},
@@ -237,4 +281,10 @@ if ( scrollHeaders.length || watchesAdminBar ) {
 	);
 }
 
-window.addEventListener( 'pageshow', refreshViewport );
+window.addEventListener( 'pageshow', () => {
+	previousScrollY = Math.max( 0, window.scrollY );
+	for ( const { root } of directionHeaders ) {
+		root.removeAttribute( 'data-od-hc-direction-hidden' );
+	}
+	refreshViewport();
+} );

@@ -164,6 +164,7 @@ export default function PositionControls( { attributes, setAttributes } ) {
 		zIndex,
 		overlayContent,
 		targetOffsetEnabled,
+		hideOnScroll,
 		responsivePosition,
 	} = attributes;
 	const positions = [
@@ -305,6 +306,24 @@ export default function PositionControls( { attributes, setAttributes } ) {
 							checked={ targetOffsetEnabled }
 							onChange={ ( value ) =>
 								setAttributes( { targetOffsetEnabled: value } )
+							}
+						/>
+					) }
+					{ ( positions.includes( 'fixed' ) ||
+						positions.includes( 'sticky' ) ) && (
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Hide when scrolling down',
+								'od-header-controller'
+							) }
+							help={ __(
+								'The header returns when scrolling up or reaching the top. It stays visible while it has keyboard focus or its navigation menu is open.',
+								'od-header-controller'
+							) }
+							checked={ hideOnScroll }
+							onChange={ ( value ) =>
+								setAttributes( { hideOnScroll: value } )
 							}
 						/>
 					) }

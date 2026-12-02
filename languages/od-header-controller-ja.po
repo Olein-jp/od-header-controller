@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: OD Header Controller 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/od-header-"
 "controller\n"
-"POT-Creation-Date: 2026-12-02T04:49:36+00:00\n"
+"POT-Creation-Date: 2026-12-02T04:52:56+00:00\n"
 "PO-Revision-Date: 2026-12-02 13:00+0900\n"
 "Last-Translator: OD Header Controller contributors\n"
 "Language-Team: Japanese\n"
@@ -178,10 +178,12 @@ msgstr "画面幅別の配置"
 msgid ""
 "Each width inherits the base settings for fields left unset. Placement, "
 "stacking order, and overlay are shared."
-msgstr "未指定の項目は基本設定を引き継ぎます。配置位置、重なり順、重ね合わせは共通です。"
+msgstr ""
+"未指定の項目は基本設定を引き継ぎます。配置位置、重なり順、重ね合わせは共通で"
+"す。"
 
 #: src/header-controller/position-controls.js:105
-#: src/header-controller/position-controls.js:188
+#: src/header-controller/position-controls.js:189
 msgid "Position type"
 msgstr "配置方式"
 
@@ -193,11 +195,11 @@ msgstr "基本の配置方式を引き継ぐ"
 msgid "Override offset"
 msgstr "オフセットを変更する"
 
-#: src/header-controller/position-controls.js:183
+#: src/header-controller/position-controls.js:184
 msgid "Position"
 msgstr "配置"
 
-#: src/header-controller/position-controls.js:198
+#: src/header-controller/position-controls.js:199
 msgid ""
 "Open the front end to check placement. Ancestor layout and overflow can "
 "affect positioning."
@@ -205,45 +207,55 @@ msgstr ""
 "公開ページで実際の配置を確認してください。祖先要素のレイアウトやはみ出しの設"
 "定が配置に影響します。"
 
-#: src/header-controller/position-controls.js:206
+#: src/header-controller/position-controls.js:207
 msgid "Placement"
 msgstr "配置位置"
 
-#: src/header-controller/position-controls.js:214
+#: src/header-controller/position-controls.js:215
 msgid "Top"
 msgstr "上端"
 
-#: src/header-controller/position-controls.js:221
+#: src/header-controller/position-controls.js:222
 msgid "Bottom"
 msgstr "下端"
 
-#: src/header-controller/position-controls.js:244
+#: src/header-controller/position-controls.js:245
 msgid "Z-index"
 msgstr "重なり順（z-index）"
 
-#: src/header-controller/position-controls.js:248
+#: src/header-controller/position-controls.js:249
 msgid "Try 100 if the header appears beneath other content."
 msgstr "ヘッダーがほかのコンテンツの背後に隠れる場合は、100 を試してください。"
 
-#: src/header-controller/position-controls.js:274
+#: src/header-controller/position-controls.js:275
 msgid "Reset z-index"
 msgstr "重なり順をリセット"
 
-#: src/header-controller/position-controls.js:284
+#: src/header-controller/position-controls.js:285
 msgid "Overlay Content"
 msgstr "コンテンツに重ねる"
 
-#: src/header-controller/position-controls.js:297
+#: src/header-controller/position-controls.js:298
 msgid "Keep anchors and focus visible"
 msgstr "アンカーとフォーカスを見える位置にする"
 
-#: src/header-controller/position-controls.js:301
+#: src/header-controller/position-controls.js:302
 msgid ""
 "Scroll covered anchor links, skip-link destinations, and keyboard focus "
 "below this fixed header."
 msgstr ""
 "固定ヘッダーに隠れるアンカー、スキップリンクの移動先、キーボードフォーカスを"
 "ヘッダーの直下に補正します。"
+
+#: src/header-controller/position-controls.js:316
+msgid "Hide when scrolling down"
+msgstr "下方向にスクロールすると隠す"
+
+#: src/header-controller/position-controls.js:320
+msgid ""
+"The header returns when scrolling up or reaching the top. It stays visible "
+"while it has keyboard focus or its navigation menu is open."
+msgstr "上方向にスクロールするかページ先頭に戻ると、ヘッダーが再表示されます。キーボードフォーカスがある間やナビゲーションメニューが開いている間は表示を保ちます。"
 
 #: src/header-controller/block.json
 msgctxt "block title"

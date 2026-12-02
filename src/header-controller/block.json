@@ -44,6 +44,10 @@
 			"type": "boolean",
 			"default": false
 		},
+		"hideOnScroll": {
+			"type": "boolean",
+			"default": false
+		},
 		"responsivePosition": {
 			"type": "object",
 			"default": {}

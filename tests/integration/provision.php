@@ -144,6 +144,24 @@ $cases    = array(
 		),
 		$header
 	),
+	'direction'       => od_hc_fixture_wrapper(
+		array_merge( $scrolled, array( 'className' => 'od-hc-direction-fixed', 'hideOnScroll' => true ) ),
+		$header,
+		'od-hc-direction-fixed'
+	) . od_hc_fixture_wrapper(
+		array(
+			'className'          => 'od-hc-direction-sticky',
+			'positionType'       => 'sticky',
+			'hideOnScroll'       => true,
+			'responsivePosition' => array( 'mobile' => array( 'position' => 'default' ) ),
+		),
+		'<!-- wp:paragraph --><p>Sticky controller</p><!-- /wp:paragraph -->',
+		'od-hc-direction-sticky'
+	) . od_hc_fixture_wrapper(
+		array( 'className' => 'od-hc-direction-passive', 'positionType' => 'fixed', 'placement' => 'bottom', 'overlayContent' => true ),
+		'<!-- wp:paragraph --><p>Always visible controller</p><!-- /wp:paragraph -->',
+		'od-hc-direction-passive'
+	),
 	'editor'           => $header,
 	'unused'           => '',
 );
