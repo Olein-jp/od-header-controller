@@ -131,7 +131,7 @@
 	@media (prefers-reduced-motion: no-preference) {
 
 		&[data-od-hc-transition] {
-			--od-hc-appearance-transition: background-color var(--od-hc-transition-duration) ease, color var(--od-hc-transition-duration) ease;
+			--od-hc-appearance-transition: background-color var(--od-hc-transition-duration) var(--od-hc-transition-easing, ease), color var(--od-hc-transition-duration) var(--od-hc-transition-easing, ease);
 		}
 
 		&[data-od-hc-direction-active] {
@@ -152,7 +152,7 @@
 			transition: var(--od-hc-appearance-transition);
 
 			&::before {
-				transition: backdrop-filter var(--od-hc-transition-duration) ease;
+				transition: backdrop-filter var(--od-hc-transition-duration) var(--od-hc-transition-easing, ease);
 			}
 		}
 

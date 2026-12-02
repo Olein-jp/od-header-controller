@@ -8,6 +8,7 @@ import { getBlockTypes } from '@wordpress/blocks';
 import {
 	PanelBody,
 	RangeControl,
+	SelectControl,
 	ToggleControl,
 	ToolbarDropdownMenu,
 } from '@wordpress/components';
@@ -26,6 +27,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		scrolledAppearance,
 		transitionEnabled,
 		transitionDuration,
+		transitionEasing,
 	} = attributes;
 	const [ preview, setPreview ] = useState( 'initial' );
 	const showScrolled = scrollStateEnabled && preview === 'scrolled';
@@ -154,22 +156,75 @@ export default function Edit( { attributes, setAttributes } ) {
 									}
 								/>
 								{ transitionEnabled && (
-									<RangeControl
-										__next40pxDefaultSize
-										__nextHasNoMarginBottom
-										label={ __(
-											'Duration (ms)',
-											'od-header-controller'
-										) }
-										value={ transitionDuration }
-										min={ 0 }
-										max={ 2000 }
-										onChange={ ( value ) =>
-											setAttributes( {
-												transitionDuration: value,
-											} )
-										}
-									/>
+									<>
+										<RangeControl
+											__next40pxDefaultSize
+											__nextHasNoMarginBottom
+											label={ __(
+												'Duration (ms)',
+												'od-header-controller'
+											) }
+											value={ transitionDuration }
+											min={ 0 }
+											max={ 2000 }
+											onChange={ ( value ) =>
+												setAttributes( {
+													transitionDuration: value,
+												} )
+											}
+										/>
+										<SelectControl
+											__next40pxDefaultSize
+											__nextHasNoMarginBottom
+											label={ __(
+												'Easing',
+												'od-header-controller'
+											) }
+											value={ transitionEasing }
+											options={ [
+												{
+													value: 'ease',
+													label: __(
+														'Ease',
+														'od-header-controller'
+													),
+												},
+												{
+													value: 'linear',
+													label: __(
+														'Linear',
+														'od-header-controller'
+													),
+												},
+												{
+													value: 'ease-in',
+													label: __(
+														'Ease in',
+														'od-header-controller'
+													),
+												},
+												{
+													value: 'ease-out',
+													label: __(
+														'Ease out',
+														'od-header-controller'
+													),
+												},
+												{
+													value: 'ease-in-out',
+													label: __(
+														'Ease in-out',
+														'od-header-controller'
+													),
+												},
+											] }
+											onChange={ ( value ) =>
+												setAttributes( {
+													transitionEasing: value,
+												} )
+											}
+										/>
+									</>
 								) }
 							</div>
 						</PanelBody>

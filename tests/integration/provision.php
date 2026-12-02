@@ -134,6 +134,7 @@ $cases    = array(
 	'padding-sticky'   => od_hc_fixture_wrapper( array( 'positionType' => 'sticky' ) + $padding, $header ),
 	'shadow'           => od_hc_fixture_wrapper( array( 'scrolledAppearance' => array( 'shadow' => 'preset:' . $shadow_preset ) ) + $shadow, $header ),
 	'shadow-inherit'   => od_hc_fixture_wrapper( $shadow, $header ),
+	'easing'           => od_hc_fixture_wrapper( array( 'transitionEasing' => 'ease-in-out' ) + $scrolled, $header ),
 	'anchor-offset'    => od_hc_fixture_wrapper(
 		array( 'positionType' => 'fixed', 'zIndex' => 100, 'overlayContent' => true, 'targetOffsetEnabled' => true ),
 		$header

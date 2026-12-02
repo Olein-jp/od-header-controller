@@ -37,6 +37,10 @@ Fixed または Sticky では「下方向にスクロールすると隠す」を
 
 初期状態とスクロール後で、ヘッダー外枠に別々の影を設定できます。選択肢はサイトの影プリセットに従います。スクロール後に「影なし」を選ぶと影が消え、「影をリセット」を選ぶと初期状態の設定を引き継ぎます。
 
+### トランジションのイージング
+
+スタイルタブの「トランジション」で、背景色、文字色、背景ぼかしの変化に使うイージングを選べます。既定は `ease` です。端末で「動きを減らす」が有効な場合は、設定したイージングにかかわらず即座に切り替わります。
+
 ### 配置と外観の注意点
 
 - Sticky は祖先要素の `overflow`、高さ、スクロールコンテナーやグリッドの設定に影響されます。Fixed や Absolute も `transform`、`filter`、`contain` などで基準となる要素が変わります。領域を確保する場合、その領域はブロックを挿入した場所にできます。
@@ -59,7 +63,7 @@ Fixed または Sticky では「下方向にスクロールすると隠す」を
 | `data-overlay` | Fixed または Absolute のときに `true` または `false` |
 | `data-scroll-state` | 有効時に `initial` または `scrolled` |
 
-画面幅を切り替えると、公開属性は現在の配置に更新されます。各インスタンスに付く公開 CSS Custom Properties は `--od-hc-offset`、`--od-hc-z-index`、`--od-hc-header-height`、`--od-hc-transition-duration` です。高さは領域を確保する Fixed / Absolute で計測されます。状態別の値は `--od-hc-initial-*` と `--od-hc-scrolled-*` の `background-color`、`background-opacity`、`color`、`backdrop-blur` です。不透明度は百分率です。
+画面幅を切り替えると、公開属性は現在の配置に更新されます。各インスタンスに付く公開 CSS Custom Properties は `--od-hc-offset`、`--od-hc-z-index`、`--od-hc-header-height`、`--od-hc-transition-duration`、`--od-hc-transition-easing` です。高さは領域を確保する Fixed / Absolute で計測されます。状態別の値は `--od-hc-initial-*` と `--od-hc-scrolled-*` の `background-color`、`background-opacity`、`color`、`backdrop-blur` です。不透明度は百分率です。
 
 ```css
 .wp-block-od-header-controller-header-controller[data-scroll-state="scrolled"]

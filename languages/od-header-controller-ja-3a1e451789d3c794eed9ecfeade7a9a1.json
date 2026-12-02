@@ -94,6 +94,24 @@
             "Duration (ms)": [
                 "\u5207\u308a\u66ff\u3048\u6642\u9593\uff08ms\uff09"
             ],
+            "Easing": [
+                "\u30a4\u30fc\u30b8\u30f3\u30b0"
+            ],
+            "Ease": [
+                "\u6a19\u6e96\uff08ease\uff09"
+            ],
+            "Linear": [
+                "\u4e00\u5b9a\u901f\u5ea6\uff08linear\uff09"
+            ],
+            "Ease in": [
+                "\u3086\u308b\u3084\u304b\u306b\u59cb\u3081\u308b\uff08ease-in\uff09"
+            ],
+            "Ease out": [
+                "\u3086\u308b\u3084\u304b\u306b\u7d42\u3048\u308b\uff08ease-out\uff09"
+            ],
+            "Ease in-out": [
+                "\u59cb\u3081\u3068\u7d42\u308f\u308a\u3092\u3086\u308b\u3084\u304b\u306b\u3059\u308b\uff08ease-in-out\uff09"
+            ],
             "Default": [
                 "\u901a\u5e38"
             ],

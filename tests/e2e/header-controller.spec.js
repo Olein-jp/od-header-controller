@@ -7,11 +7,19 @@ const fixture = ( scenario ) => '/?pagename=od-hc-' + scenario;
 async function logIn( page, scenario ) {
 	// WordPress のログインセッションは、同じユーザーへの並列ログインで競合する場合がある。
 	const username = `od-hc-${ scenario }-${ test.info().project.name }`;
+	// WordPress のログインフォームはロード時に入力フォーカスを移動させる。
 	await page.goto( '/wp-login.php' );
-	await page.locator( '#user_login' ).fill( username );
-	await page.locator( '#user_pass' ).fill( 'password' );
-	await page.locator( '#wp-submit' ).click();
-	await page.waitForURL( ( url ) => url.pathname.startsWith( '/wp-admin/' ) );
+	const admin = new URL( '/wp-admin/', page.url() ).href;
+	const response = await page.request.post( '/wp-login.php', {
+		form: {
+			log: username,
+			pwd: 'password',
+			redirect_to: admin,
+			testcookie: '1',
+		},
+	} );
+	expect( new URL( response.url() ).pathname ).toMatch( /^\/wp-admin\// );
+	await page.goto( admin );
 	await expect( page.locator( '#wpadminbar' ) ).toBeAttached();
 }
 
@@ -390,6 +398,14 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 	await padding.getByRole( 'spinbutton' ).fill( '24' );
 
 	await page
+		.getByRole( 'button', { name: 'Transition', exact: true } )
+		.click();
+	await page.getByLabel( 'Enable transition', { exact: true } ).check();
+	const easing = page.getByLabel( 'Easing', { exact: true } );
+	await expect( easing ).toHaveValue( 'ease' );
+	await easing.selectOption( 'ease-out' );
+
+	await page
 		.getByRole( 'region', { name: 'Editor settings' } )
 		.getByRole( 'tab', { name: 'Settings' } )
 		.click();
@@ -435,6 +451,7 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 			wrapper.attributes.initialAppearance.paddingTop,
 			wrapper.attributes.initialAppearance.shadow,
 			wrapper.attributes.scrolledAppearance.shadow,
+			wrapper.attributes.transitionEasing,
 		];
 	} );
 	expect( saved ).toEqual( [
@@ -450,6 +467,7 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 			? 'preset:header-test'
 			: 'preset:natural',
 		'preset:deep',
+		'ease-out',
 	] );
 } );
 
@@ -767,4 +785,50 @@ test( 'applies and inherits preset shadows without changing the inner shadow or 
 		'scrolled'
 	);
 	await expect( host ).toHaveCSS( 'box-shadow', /6px 6px 9px/ );
+} );
+
+test( 'uses the selected easing for color and blur and still honors reduced motion', async ( {
+	page,
+} ) => {
+	await page.emulateMedia( { reducedMotion: 'no-preference' } );
+	const host = page.locator( '.od-hc-positioner' );
+	const backdropTransition = ( property ) =>
+		host.evaluate(
+			( node, name ) =>
+				window
+					.getComputedStyle( node, '::before' )
+					.getPropertyValue( name ),
+			property
+		);
+
+	await page.goto( fixture( 'scrolled' ) );
+	await expect( host ).toHaveCSS(
+		'transition-timing-function',
+		'ease, ease'
+	);
+	await expect
+		.poll( () => backdropTransition( 'transition-timing-function' ) )
+		.toBe( 'ease' );
+
+	await page.goto( fixture( 'easing' ) );
+	await expect( host ).toHaveCSS(
+		'transition-property',
+		'background-color, color'
+	);
+	await expect( host ).toHaveCSS(
+		'transition-timing-function',
+		'ease-in-out, ease-in-out'
+	);
+	await expect
+		.poll( () => backdropTransition( 'transition-property' ) )
+		.toBe( 'backdrop-filter' );
+	await expect
+		.poll( () => backdropTransition( 'transition-timing-function' ) )
+		.toBe( 'ease-in-out' );
+
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await expect( host ).toHaveCSS( 'transition-duration', '0s' );
+	await expect
+		.poll( () => backdropTransition( 'transition-duration' ) )
+		.toBe( '0s' );
 } );

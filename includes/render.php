@@ -192,6 +192,10 @@ function render_header( $attributes, $content ) {
 		if ( true === ( $attributes['transitionEnabled'] ?? false ) ) {
 			$duration                         = bounded_integer( $attributes['transitionDuration'] ?? null, 2000 ) ?? 300;
 			$variables['transition-duration'] = $duration . 'ms';
+			$easing                           = $attributes['transitionEasing'] ?? 'ease';
+			if ( in_array( $easing, array( 'linear', 'ease-in', 'ease-out', 'ease-in-out' ), true ) ) {
+				$variables['transition-easing'] = $easing;
+			}
 			$root->set_attribute( 'data-od-hc-transition', true );
 		}
 	}

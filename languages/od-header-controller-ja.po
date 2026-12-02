@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: OD Header Controller 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/od-header-"
 "controller\n"
-"POT-Creation-Date: 2026-12-02T05:14:21+00:00\n"
+"POT-Creation-Date: 2026-12-02T05:16:12+00:00\n"
 "PO-Revision-Date: 2026-12-02 13:00+0900\n"
 "Last-Translator: OD Header Controller contributors\n"
 "Language-Team: Japanese\n"
@@ -114,49 +114,73 @@ msgstr "上の余白（px）"
 msgid "Bottom padding (px)"
 msgstr "下の余白（px）"
 
-#: src/header-controller/edit.js:62
+#: src/header-controller/edit.js:64
 msgid "Preview State"
 msgstr "プレビュー状態"
 
-#: src/header-controller/edit.js:65
+#: src/header-controller/edit.js:67
 msgid "Initial"
 msgstr "初期状態"
 
-#: src/header-controller/edit.js:70
+#: src/header-controller/edit.js:72
 msgid "Scrolled"
 msgstr "スクロール後"
 
-#: src/header-controller/edit.js:84
+#: src/header-controller/edit.js:86
 msgid "Scroll State"
 msgstr "スクロール状態"
 
-#: src/header-controller/edit.js:89
+#: src/header-controller/edit.js:91
 msgid "Enable Scroll State"
 msgstr "スクロール状態を有効にする"
 
-#: src/header-controller/edit.js:103
+#: src/header-controller/edit.js:105
 msgid "Scroll threshold (px)"
 msgstr "スクロールのしきい値（px）"
 
-#: src/header-controller/edit.js:120
+#: src/header-controller/edit.js:122
 msgid "Initial Appearance"
 msgstr "初期状態の外観"
 
-#: src/header-controller/edit.js:129
+#: src/header-controller/edit.js:131
 msgid "Scrolled Appearance"
 msgstr "スクロール後の外観"
 
-#: src/header-controller/edit.js:139
+#: src/header-controller/edit.js:141
 msgid "Transition"
 msgstr "トランジション"
 
-#: src/header-controller/edit.js:145
+#: src/header-controller/edit.js:147
 msgid "Enable transition"
 msgstr "トランジションを有効にする"
 
-#: src/header-controller/edit.js:160
+#: src/header-controller/edit.js:163
 msgid "Duration (ms)"
 msgstr "切り替え時間（ms）"
+
+#: src/header-controller/edit.js:179
+msgid "Easing"
+msgstr "イージング"
+
+#: src/header-controller/edit.js:187
+msgid "Ease"
+msgstr "標準（ease）"
+
+#: src/header-controller/edit.js:194
+msgid "Linear"
+msgstr "一定速度（linear）"
+
+#: src/header-controller/edit.js:201
+msgid "Ease in"
+msgstr "ゆるやかに始める（ease-in）"
+
+#: src/header-controller/edit.js:208
+msgid "Ease out"
+msgstr "ゆるやかに終える（ease-out）"
+
+#: src/header-controller/edit.js:215
+msgid "Ease in-out"
+msgstr "始めと終わりをゆるやかにする（ease-in-out）"
 
 #: src/header-controller/position-controls.js:14
 msgid "Default"

@@ -76,6 +76,11 @@
 			"type": "boolean",
 			"default": false
 		},
+		"transitionEasing": {
+			"type": "string",
+			"enum": [ "ease", "linear", "ease-in", "ease-out", "ease-in-out" ],
+			"default": "ease"
+		},
 		"transitionDuration": {
 			"type": "integer",
 			"default": 300
