@@ -1,0 +1,17 @@
+{
+	"version": 3,
+	"settings": {
+		"useRootPaddingAwareAlignments": true,
+		"color": {
+			"custom": false,
+			"palette": [
+				{ "slug": "base", "name": "Base", "color": "#ffffff" },
+				{ "slug": "contrast", "name": "Contrast", "color": "#222222" }
+			]
+		},
+		"layout": { "contentSize": "620px", "wideSize": "1100px" }
+	},
+	"styles": {
+		"spacing": { "padding": { "left": "24px", "right": "24px" }, "blockGap": "12px" }
+	}
+}

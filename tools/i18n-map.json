@@ -1,0 +1,5 @@
+{
+	"src/header-controller/block.json": "build/header-controller/block.json",
+	"src/header-controller/edit.js": "build/header-controller/index.js",
+	"src/header-controller/appearance-controls.js": "build/header-controller/index.js"
+}

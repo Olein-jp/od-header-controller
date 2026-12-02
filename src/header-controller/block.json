@@ -1,0 +1,74 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "od-header-controller/header-controller",
+	"title": "Header Controller",
+	"description": "Control the position and scroll appearance of an existing site header.",
+	"category": "theme",
+	"icon": "align-full-width",
+	"textdomain": "od-header-controller",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"attributes": {
+		"positionType": {
+			"type": "string",
+			"enum": [
+				"default",
+				"sticky",
+				"fixed",
+				"absolute"
+			],
+			"default": "default"
+		},
+		"placement": {
+			"type": "string",
+			"enum": [
+				"top",
+				"bottom"
+			],
+			"default": "top"
+		},
+		"offset": {
+			"type": "string",
+			"default": "0px"
+		},
+		"zIndex": {
+			"type": "integer"
+		},
+		"overlayContent": {
+			"type": "boolean",
+			"default": false
+		},
+		"scrollStateEnabled": {
+			"type": "boolean",
+			"default": false
+		},
+		"scrollThreshold": {
+			"type": "integer",
+			"default": 50
+		},
+		"initialAppearance": {
+			"type": "object",
+			"default": {}
+		},
+		"scrolledAppearance": {
+			"type": "object",
+			"default": {}
+		},
+		"transitionEnabled": {
+			"type": "boolean",
+			"default": false
+		},
+		"transitionDuration": {
+			"type": "integer",
+			"default": 300
+		}
+	},
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}

@@ -1,8 +1,11 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
-	"plugins": ["."],
+	"plugins": [
+		"."
+	],
 	"autoPort": true,
 	"config": {
 		"WP_DEBUG": true
-	}
+	},
+	"core": "https://wordpress.org/wordpress-7.1.5.zip"
 }

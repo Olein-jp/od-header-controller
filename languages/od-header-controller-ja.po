@@ -1,7 +1,9 @@
+# Copyright (C) 2026 Koji Kuno
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: OD Header Controller 0.0.0\n"
-"PO-Revision-Date: 2026-12-02 00:00+0900\n"
+"Project-Id-Version: OD Header Controller 0.1.0\n"
+"PO-Revision-Date: 2026-12-02 13:00+0900\n"
 "Last-Translator: OD Header Controller contributors\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
@@ -10,7 +12,193 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. Plugin Name of the plugin
+#: od-header-controller.php:3
+msgid "OD Header Controller"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: od-header-controller.php:4
+msgid "https://github.com/Olein-jp/od-header-controller"
+msgstr ""
+
 #. Description of the plugin
-#: od-header-controller.php
-msgid "A foundation for controlling the site header."
-msgstr "サイトのヘッダーを制御するための土台となるプラグインです。"
+#: od-header-controller.php:5
+msgid "Control the position and scroll appearance of an existing site header."
+msgstr "既存のサイトヘッダーの配置とスクロール時の外観を制御します。"
+
+#. Author of the plugin
+#: od-header-controller.php:9
+msgid "Koji Kuno"
+msgstr ""
+
+#. Author URI of the plugin
+#: od-header-controller.php:10
+msgid "https://olein-design.com"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:15
+msgid "Custom palette"
+msgstr "カスタムパレット"
+
+#: src/header-controller/appearance-controls.js:18
+msgid "Theme palette"
+msgstr "テーマのパレット"
+
+#: src/header-controller/appearance-controls.js:20
+msgid "Default palette"
+msgstr "標準パレット"
+
+#: src/header-controller/appearance-controls.js:57
+msgid "Transparent"
+msgstr "透明"
+
+#: src/header-controller/appearance-controls.js:65
+msgid "Reset color"
+msgstr "色をリセット"
+
+#: src/header-controller/appearance-controls.js:89
+msgid "Reset value"
+msgstr "値をリセット"
+
+#: src/header-controller/appearance-controls.js:117
+msgid "A background set on an inner block can cover this background. Inner text and link colors take precedence."
+msgstr "内側のブロックに背景色が設定されていると、この背景が隠れる場合があります。内側で指定された文字色やリンク色が優先されます。"
+
+#: src/header-controller/appearance-controls.js:124
+msgid "Background color"
+msgstr "背景色"
+
+#: src/header-controller/appearance-controls.js:130
+msgid "Background opacity (%)"
+msgstr "背景の不透明度（%）"
+
+#: src/header-controller/appearance-controls.js:141
+msgid "Text color"
+msgstr "文字色"
+
+#: src/header-controller/appearance-controls.js:147
+msgid "Backdrop blur (px)"
+msgstr "背景のぼかし（px）"
+
+#: src/header-controller/appearance-controls.js:151
+msgid "Backdrop blur is visible through a transparent or partly transparent background."
+msgstr "背景が透明または半透明の場合に、ぼかしが見えます。"
+
+#: src/header-controller/edit.js:34
+msgid "Position"
+msgstr "配置"
+
+#: src/header-controller/edit.js:39
+msgid "Position type"
+msgstr "配置方式"
+
+#: src/header-controller/edit.js:44
+msgid "Default"
+msgstr "通常"
+
+#: src/header-controller/edit.js:48
+msgid "Sticky"
+msgstr "スクロール追従"
+
+#: src/header-controller/edit.js:52
+msgid "Fixed"
+msgstr "画面に固定"
+
+#: src/header-controller/edit.js:56
+msgid "Absolute"
+msgstr "絶対配置"
+
+#: src/header-controller/edit.js:66
+msgid "Open the front end to check placement. Ancestor layout and overflow can affect positioning."
+msgstr "公開ページで実際の配置を確認してください。祖先要素のレイアウトやはみ出しの設定が配置に影響します。"
+
+#: src/header-controller/edit.js:74
+msgid "Placement"
+msgstr "配置位置"
+
+#: src/header-controller/edit.js:79
+msgid "Top"
+msgstr "上端"
+
+#: src/header-controller/edit.js:83
+msgid "Bottom"
+msgstr "下端"
+
+#: src/header-controller/edit.js:100
+msgid "Offset"
+msgstr "オフセット"
+
+#: src/header-controller/edit.js:117
+msgid "Offset unit"
+msgstr "オフセットの単位"
+
+#: src/header-controller/edit.js:137
+msgid "Z-index"
+msgstr "重なり順（z-index）"
+
+#: src/header-controller/edit.js:138
+msgid "Try 100 if the header appears beneath other content."
+msgstr "ヘッダーがほかのコンテンツの背後に隠れる場合は、100 を試してください。"
+
+#: src/header-controller/edit.js:164
+msgid "Reset z-index"
+msgstr "重なり順をリセット"
+
+#: src/header-controller/edit.js:171
+msgid "Overlay Content"
+msgstr "コンテンツに重ねる"
+
+#: src/header-controller/edit.js:224
+msgid "Preview State"
+msgstr "プレビュー状態"
+
+#: src/header-controller/edit.js:227
+msgid "Initial"
+msgstr "初期状態"
+
+#: src/header-controller/edit.js:232
+msgid "Scrolled"
+msgstr "スクロール後"
+
+#: src/header-controller/edit.js:246
+msgid "Scroll State"
+msgstr "スクロール状態"
+
+#: src/header-controller/edit.js:251
+msgid "Enable Scroll State"
+msgstr "スクロール状態を有効にする"
+
+#: src/header-controller/edit.js:265
+msgid "Scroll threshold (px)"
+msgstr "スクロールのしきい値（px）"
+
+#: src/header-controller/edit.js:282
+msgid "Initial Appearance"
+msgstr "初期状態の外観"
+
+#: src/header-controller/edit.js:291
+msgid "Scrolled Appearance"
+msgstr "スクロール後の外観"
+
+#: src/header-controller/edit.js:301
+msgid "Transition"
+msgstr "トランジション"
+
+#: src/header-controller/edit.js:307
+msgid "Enable transition"
+msgstr "トランジションを有効にする"
+
+#: src/header-controller/edit.js:322
+msgid "Duration (ms)"
+msgstr "切り替え時間（ms）"
+
+#: src/header-controller/block.json
+msgctxt "block title"
+msgid "Header Controller"
+msgstr "ヘッダーコントローラー"
+
+#: src/header-controller/block.json
+msgctxt "block description"
+msgid "Control the position and scroll appearance of an existing site header."
+msgstr "既存のサイトヘッダーの配置とスクロール時の外観を制御します。"

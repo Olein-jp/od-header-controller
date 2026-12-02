@@ -1,0 +1,126 @@
+.wp-block-od-header-controller-header-controller {
+
+	&[data-position="sticky"] {
+		position: sticky;
+		z-index: var(--od-hc-z-index, auto);
+	}
+
+	&[data-od-hc-ready][data-overlay="false"] {
+		min-height: var(--od-hc-header-height, 0px);
+	}
+
+	&[data-od-hc-ready] > .od-hc-positioner {
+		inset-inline: 0;
+		z-index: var(--od-hc-z-index, auto);
+	}
+
+	&[data-position="fixed"][data-od-hc-ready] > .od-hc-positioner {
+		position: fixed;
+	}
+
+	&[data-position="absolute"][data-od-hc-ready] > .od-hc-positioner {
+		position: absolute;
+	}
+
+	&[data-position="sticky"][data-placement="top"] {
+		--od-hc-admin-fallback: var(--wp-admin--admin-bar--height, 0px);
+
+		@media (max-width: 600px) {
+			--od-hc-admin-fallback: 0px;
+		}
+	}
+
+	&[data-position="sticky"][data-placement="top"],
+	&[data-od-hc-ready][data-placement="top"] > .od-hc-positioner {
+		top: calc(var(--od-hc-offset, 0px) + var(--od-hc-admin-offset, var(--od-hc-admin-fallback, 0px)));
+	}
+
+	&[data-position="sticky"][data-placement="bottom"],
+	&[data-od-hc-ready][data-placement="bottom"] > .od-hc-positioner {
+		bottom: var(--od-hc-offset, 0px);
+	}
+
+	&[data-position]:not([data-scroll-state="scrolled"]) {
+		--od-hc-background: var(--od-hc-initial-background-color);
+		--od-hc-opacity: var(--od-hc-initial-background-opacity);
+		--od-hc-color: var(--od-hc-initial-color);
+		--od-hc-blur: var(--od-hc-initial-backdrop-blur, 0px);
+	}
+
+	&[data-scroll-state="scrolled"] {
+		--od-hc-background: var(--od-hc-scrolled-background-color, var(--od-hc-initial-background-color));
+		--od-hc-opacity: var(--od-hc-scrolled-background-opacity, var(--od-hc-initial-background-opacity));
+		--od-hc-color: var(--od-hc-scrolled-color, var(--od-hc-initial-color));
+		--od-hc-blur: var(--od-hc-scrolled-backdrop-blur, var(--od-hc-initial-backdrop-blur, 0px));
+	}
+
+	// 設定された項目だけを適用し、未指定の外観はテーマのカスケードに委ねる。
+	&.od-hc-appearance[data-od-hc-preview~="background"],
+	&.od-hc-appearance[data-od-hc-initial~="background-color"]:not([data-scroll-state="scrolled"]),
+	&[data-od-hc-initial~="background-color"]:not([data-scroll-state="scrolled"]) > .od-hc-positioner,
+	&.od-hc-appearance[data-od-hc-scrolled~="background-color"][data-scroll-state="scrolled"],
+	&[data-od-hc-scrolled~="background-color"][data-scroll-state="scrolled"] > .od-hc-positioner {
+		background-color: var(--od-hc-background);
+
+		@supports (background-color: color-mix(in srgb, white 50%, transparent)) {
+			--od-hc-mixed-background: color-mix(in srgb, var(--od-hc-background) var(--od-hc-opacity), transparent);
+			background-color: var(--od-hc-mixed-background, var(--od-hc-background));
+		}
+	}
+
+	&.od-hc-appearance[data-od-hc-preview~="text"],
+	&.od-hc-appearance[data-od-hc-initial~="color"]:not([data-scroll-state="scrolled"]),
+	&[data-od-hc-initial~="color"]:not([data-scroll-state="scrolled"]) > .od-hc-positioner,
+	&.od-hc-appearance[data-od-hc-scrolled~="color"][data-scroll-state="scrolled"],
+	&[data-od-hc-scrolled~="color"][data-scroll-state="scrolled"] > .od-hc-positioner {
+		color: var(--od-hc-color);
+	}
+
+	// ぼかしによる包含ブロックを疑似要素に閉じ込める。
+	&[data-position="default"][data-od-hc-blur],
+	&[data-od-hc-preview~="blur"],
+	&[data-od-hc-blur]:not([data-od-hc-ready]) > .od-hc-positioner {
+		position: relative;
+	}
+
+	&.od-hc-appearance[data-od-hc-blur],
+	&.od-hc-appearance[data-od-hc-preview~="blur"],
+	&[data-od-hc-blur] > .od-hc-positioner {
+		isolation: isolate;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			pointer-events: none;
+			backdrop-filter: blur(var(--od-hc-blur, 0px));
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+
+		&.od-hc-appearance[data-od-hc-transition],
+		&[data-od-hc-transition] > .od-hc-positioner {
+			transition: background-color var(--od-hc-transition-duration) ease, color var(--od-hc-transition-duration) ease;
+
+			&::before {
+				transition: backdrop-filter var(--od-hc-transition-duration) ease;
+			}
+		}
+	}
+
+	@media (scripting: none) {
+
+		.wp-block-navigation__responsive-container:not(.is-menu-open) {
+			display: block;
+			position: static;
+			width: auto;
+		}
+
+		.wp-block-navigation__responsive-container-open,
+		.wp-block-navigation__responsive-container-close {
+			display: none;
+		}
+	}
+}

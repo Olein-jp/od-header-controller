@@ -2,3 +2,7 @@
 /vendor/
 /.wp-env.override.json
 /phpcs.xml
+/build/
+/od-header-controller.zip
+/playwright-report/
+/test-results/

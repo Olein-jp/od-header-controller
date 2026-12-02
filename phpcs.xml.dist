@@ -1,9 +1,10 @@
 <?xml version="1.0"?>
 <ruleset name="OD Header Controller">
 	<file>od-header-controller.php</file>
+	<file>includes</file>
 	<rule ref="WordPress">
 		<properties>
-			<property name="minimum_supported_wp_version" value="5.9"/>
+			<property name="minimum_supported_wp_version" value="7.1"/>
 		</properties>
 	</rule>
 	<rule ref="WordPress.WP.I18n">

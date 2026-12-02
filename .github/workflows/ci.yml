@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: composer install --no-interaction --no-progress
+      - run: npm run lint:js
+      - run: npm run lint:css
+      - run: composer lint
+      - run: find od-header-controller.php includes tests -name '*.php' -print0 | xargs -0 -n 1 php -l
+      - run: npm run test:unit
+      - run: npm run build
+      - run: npm run plugin:zip && unzip -tq od-header-controller.zip
+
+  e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        wordpress: ['7.1.5', '7.2-RC4']
+    env:
+      WP_ENV_CORE: https://wordpress.org/wordpress-${{ matrix.wordpress }}.zip
+      WP_ENV_PORT: 8890
+      WP_ENV_TESTS_PORT: 8891
+      OD_HC_TEST_URL: http://localhost:8891
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps
+      - run: npm run env:start
+      - run: npm run env:fixtures
+      - run: npm run test:e2e -- --workers=2
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: playwright-${{ matrix.wordpress }}
+          path: test-results/
+          if-no-files-found: ignore

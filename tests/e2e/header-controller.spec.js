@@ -1,0 +1,392 @@
+const { expect, test } = require( '@playwright/test' );
+
+const blockName = 'od-header-controller/header-controller';
+const rootSelector = '.wp-block-od-header-controller-header-controller';
+const fixture = ( scenario ) => '/?pagename=od-hc-' + scenario;
+
+async function logIn( page ) {
+	await page.goto( '/wp-login.php' );
+	await page.locator( '#user_login' ).fill( 'admin' );
+	await page.locator( '#user_pass' ).fill( 'password' );
+	await page.locator( '#wp-submit' ).click();
+	await expect( page ).toHaveURL( /wp-admin/ );
+}
+
+test( 'keeps the default header in flow and loads assets only when used', async ( {
+	page,
+} ) => {
+	await page.goto( fixture( 'default' ) );
+	const root = page.locator( rootSelector );
+	await expect( root.locator( 'header' ) ).toBeVisible();
+	await expect( root ).toHaveCSS( 'position', 'static' );
+	await expect( root ).not.toHaveAttribute( 'style' );
+	await expect( root ).not.toHaveAttribute( 'data-scroll-state' );
+
+	await expect(
+		page.locator( 'script[src*="header-controller/view.js"]' )
+	).toHaveCount( 1 );
+	await page.goto( fixture( 'unused' ) );
+	await expect( page.locator( rootSelector ) ).toHaveCount( 0 );
+	await expect(
+		page.locator( 'script[src*="header-controller/view.js"]' )
+	).toHaveCount( 0 );
+	await expect(
+		page.locator( 'link[href*="header-controller/style-index"]' )
+	).toHaveCount( 0 );
+} );
+
+test( 'applies sticky and absolute positioning', async ( { page } ) => {
+	await page.goto( fixture( 'sticky' ) );
+	const root = page.locator( rootSelector );
+	await expect( root ).toHaveCSS( 'position', 'sticky' );
+	await page.evaluate( () => window.scrollTo( 0, 500 ) );
+	await expect
+		.poll( async () => ( await root.boundingBox() ).y )
+		.toBeCloseTo( 0 );
+
+	await page.goto( fixture( 'absolute' ) );
+	const positioner = root.locator( '.od-hc-positioner' );
+	await expect( positioner ).toHaveCSS( 'position', 'absolute' );
+	await expect
+		.poll( async () => ( await root.boundingBox() ).height )
+		.toBe( 0 );
+	await page.evaluate( () => window.scrollTo( 0, 500 ) );
+	await expect
+		.poll( async () => ( await positioner.boundingBox() ).y )
+		.toBeLessThan( -100 );
+} );
+
+test( 'reserves content space and tracks changes to header height', async ( {
+	page,
+} ) => {
+	for ( const scenario of [ 'fixed', 'absolute-reserve' ] ) {
+		await page.goto( fixture( scenario ) );
+		const root = page.locator( rootSelector );
+		const positioner = root.locator( '.od-hc-positioner' );
+		await expect( positioner ).toHaveCSS(
+			'position',
+			scenario === 'fixed' ? 'fixed' : 'absolute'
+		);
+		const before = ( await positioner.boundingBox() ).height;
+		await expect
+			.poll( async () => ( await root.boundingBox() ).height )
+			.toBeCloseTo( before );
+		await root.locator( '.od-hc-test-row' ).evaluate( ( row ) => {
+			row.style.paddingBottom = '48px';
+		} );
+		await expect
+			.poll( async () => ( await root.boundingBox() ).height )
+			.toBeCloseTo( before + 32 );
+	}
+} );
+
+test( 'switches appearance per instance and respects reduced motion', async ( {
+	page,
+} ) => {
+	const errors = [];
+	page.on( 'pageerror', ( error ) => errors.push( error.message ) );
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	await page.goto( fixture( 'scrolled' ) );
+	const root = page.locator( `${ rootSelector }[data-position="fixed"]` );
+	const second = page.locator( '.od-hc-second' );
+	const positioner = root.locator( '.od-hc-positioner' );
+	await expect( root ).toHaveAttribute( 'data-overlay', 'true' );
+	await expect( root ).toHaveAttribute( 'data-scroll-state', 'initial' );
+	await expect( positioner ).toHaveCSS(
+		'background-color',
+		/(?:rgba\(0, 0, 0, 0\)|color\(srgb 0 0 0 \/ 0\))/
+	);
+	await expect( positioner ).toHaveCSS( 'color', 'rgb(51, 68, 85)' );
+	await expect( positioner ).toHaveCSS( 'transition-duration', '0s' );
+
+	await page.evaluate( () => window.scrollTo( 0, 70 ) );
+	await expect.poll( () => page.evaluate( () => window.scrollY ) ).toBe( 70 );
+	await expect( root ).toHaveAttribute( 'data-scroll-state', 'initial' );
+	await page.evaluate( () => window.scrollTo( 0, 71 ) );
+	await expect( root ).toHaveAttribute( 'data-scroll-state', 'scrolled' );
+	await expect( second ).toHaveAttribute( 'data-scroll-state', 'initial' );
+	await expect( positioner ).toHaveCSS( 'color', 'rgb(51, 68, 85)' );
+	await expect( positioner ).toHaveCSS( 'background-color', /\/ 0\.9\)$/ );
+	await expect
+		.poll( () =>
+			positioner.evaluate(
+				( node ) =>
+					window.getComputedStyle( node, '::before' ).backdropFilter
+			)
+		)
+		.toBe( 'blur(12px)' );
+
+	await page.emulateMedia( { reducedMotion: 'no-preference' } );
+	await expect( positioner ).toHaveCSS( 'transition-duration', '0.3s, 0.3s' );
+	await page.evaluate( () => window.scrollTo( 0, 151 ) );
+	await expect( second ).toHaveAttribute( 'data-scroll-state', 'scrolled' );
+	await page.evaluate( () => window.scrollTo( 0, 0 ) );
+	await expect( root ).toHaveAttribute( 'data-scroll-state', 'initial' );
+	await expect( second ).toHaveAttribute( 'data-scroll-state', 'initial' );
+	expect( errors ).toEqual( [] );
+} );
+
+test( 'restores state on anchor navigation and history traversal', async ( {
+	page,
+} ) => {
+	const root = page.locator( `${ rootSelector }[data-position="fixed"]` );
+	await page.goto( fixture( 'scrolled' ) + '#target' );
+	await expect( root ).toHaveAttribute( 'data-scroll-state', 'scrolled' );
+	await page.reload();
+	await expect( root ).toHaveAttribute( 'data-scroll-state', 'scrolled' );
+	await page.goto( fixture( 'unused' ) );
+	await page.goBack();
+	await expect( root ).toHaveAttribute( 'data-scroll-state', 'scrolled' );
+} );
+
+test( 'keeps the core mobile menu usable with backdrop blur', async ( {
+	page,
+}, testInfo ) => {
+	for ( const width of [ 390, 320 ] ) {
+		await page.setViewportSize( { width, height: 720 } );
+		await page.goto( fixture( 'scrolled' ) + '#target' );
+		const opener = page.getByRole( 'button', { name: 'Open menu' } );
+		await opener.focus();
+		await page.keyboard.press( 'Enter' );
+		const dialog = page.getByRole( 'dialog' );
+		await expect( dialog ).toBeVisible();
+		await expect(
+			dialog.getByRole( 'link', { name: 'Example menu link' } )
+		).toBeVisible();
+		await expect
+			.poll( async () => {
+				const overlay = page.locator(
+					'.wp-block-navigation__responsive-container.is-menu-open'
+				);
+				return ( await overlay.boundingBox() ).width;
+			} )
+			.toBe( width );
+		await page.screenshot( {
+			path: testInfo.outputPath( 'mobile-menu-' + width + '.png' ),
+			animations: 'disabled',
+		} );
+		await page.keyboard.press( 'Escape' );
+		await expect( dialog ).toBeHidden();
+		await expect( opener ).toBeFocused();
+	}
+
+	await page.screenshot( {
+		path: testInfo.outputPath( 'fixed-mobile.png' ),
+		animations: 'disabled',
+	} );
+} );
+
+test( 'adjusts top placement for the admin bar and preserves bottom offset', async ( {
+	page,
+} ) => {
+	await logIn( page );
+	for ( const width of [ 1440, 1024, 783, 782, 768, 601, 600, 390, 320 ] ) {
+		await page.setViewportSize( { width, height: 780 } );
+		await page.goto( fixture( 'fixed' ) );
+		const header = page.locator( '.od-hc-positioner' );
+		const bar = page.locator( '#wpadminbar' );
+		await expect( bar ).toBeVisible();
+		await expect
+			.poll( async () => {
+				const { y, height } = await bar.boundingBox();
+				return ( await header.boundingBox() ).y - ( y + height );
+			} )
+			.toBeCloseTo( 0 );
+		await page.evaluate( () => window.scrollTo( 0, 220 ) );
+		await expect
+			.poll( async () => {
+				const { y, height } = await bar.boundingBox();
+				return (
+					( await header.boundingBox() ).y - Math.max( 0, y + height )
+				);
+			} )
+			.toBeCloseTo( 0 );
+	}
+	await page.goto( fixture( 'fixed-bottom' ) );
+	await expect( page.locator( '.od-hc-positioner' ) ).toHaveCSS(
+		'bottom',
+		'10px'
+	);
+} );
+
+test( 'captures the reference layouts', async ( {
+	page,
+	browserName,
+}, testInfo ) => {
+	test.skip(
+		browserName !== 'chromium',
+		'表示例の画像は Chromium で取得する。'
+	);
+	await page.setViewportSize( { width: 1440, height: 800 } );
+	for ( const scenario of [
+		'default',
+		'sticky',
+		'fixed',
+		'absolute',
+		'scrolled',
+	] ) {
+		await page.goto( fixture( scenario ) );
+		await expect(
+			page.locator( rootSelector ).first().locator( 'header' )
+		).toBeVisible();
+		await page.screenshot( {
+			path: testInfo.outputPath( scenario + '.png' ),
+			animations: 'disabled',
+		} );
+	}
+	await page.goto( fixture( 'scrolled' ) + '#target' );
+	await expect( page.locator( rootSelector ).first() ).toHaveAttribute(
+		'data-scroll-state',
+		'scrolled'
+	);
+	await page.screenshot( {
+		path: testInfo.outputPath( 'scrolled-blur.png' ),
+		animations: 'disabled',
+	} );
+} );
+
+test.describe( 'without JavaScript', () => {
+	test.use( {
+		javaScriptEnabled: false,
+		viewport: { width: 390, height: 720 },
+	} );
+
+	test( 'keeps the header in flow and exposes navigation links', async ( {
+		page,
+	} ) => {
+		await page.goto( fixture( 'scrolled' ) );
+		await expect( page.locator( '.od-hc-positioner' ) ).not.toHaveCSS(
+			'position',
+			'fixed'
+		);
+		await expect(
+			page.getByRole( 'link', { name: 'Example menu link' } )
+		).toBeVisible();
+		await expect(
+			page.getByRole( 'button', { name: 'Open menu' } )
+		).toBeHidden();
+	} );
+} );
+
+test( 'inserts, saves and reloads a wrapped template part in the Site Editor', async ( {
+	page,
+	browserName,
+} ) => {
+	test.skip(
+		browserName !== 'chromium',
+		'共有するテスト用テンプレートへの書き込みは Chromium で実行する。'
+	);
+	await logIn( page );
+	const theme = process.env.OD_HC_TEST_THEME || 'twentytwentyfive';
+	const id = theme + '//page-od-hc-editor';
+	await page.goto(
+		`/wp-admin/site-editor.php?p=/wp_template/${ id }&canvas=edit`
+	);
+	await page.waitForFunction(
+		() => window.wp?.data?.select( 'core/block-editor' )?.getBlocks().length
+	);
+
+	const welcome = page.getByRole( 'dialog', {
+		name: 'Welcome to the site editor',
+	} );
+	if ( await welcome.isVisible() ) {
+		await welcome.getByRole( 'button', { name: 'Get started' } ).click();
+	}
+
+	const canInsert = await page.evaluate( ( name ) => {
+		const { data, blocks } = window.wp;
+		const editor = data.select( 'core/block-editor' );
+		const header = editor.getBlocks()[ 0 ];
+		if ( header.name === name ) {
+			data.dispatch( 'core/block-editor' ).selectBlock( header.clientId );
+			return true;
+		}
+		if (
+			! editor.canInsertBlockType( name ) ||
+			header.name !== 'core/template-part'
+		) {
+			return false;
+		}
+		const wrapper = blocks.createBlock( name, {}, [
+			blocks.cloneBlock( header ),
+		] );
+		data.dispatch( 'core/block-editor' ).replaceBlocks(
+			header.clientId,
+			wrapper
+		);
+		data.dispatch( 'core/block-editor' ).selectBlock( wrapper.clientId );
+		return true;
+	}, blockName );
+	expect( canInsert ).toBe( true );
+	const canvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
+	const editorBlock = canvas.locator( rootSelector );
+	await expect(
+		editorBlock.locator( '.wp-block-template-part' ).first()
+	).toBeVisible();
+
+	await expect(
+		page.getByLabel( 'Position type', { exact: true } )
+	).toBeVisible();
+	await page
+		.getByLabel( 'Position type', { exact: true } )
+		.selectOption( 'fixed' );
+	await page.getByLabel( 'Enable Scroll State', { exact: true } ).check();
+	await expect( editorBlock ).not.toHaveCSS( 'position', 'fixed' );
+	const stylesTab = page
+		.getByRole( 'region', { name: 'Editor settings' } )
+		.getByRole( 'tab', { name: 'Styles' } );
+	await stylesTab.click();
+	await page.getByRole( 'button', { name: 'Initial Appearance' } ).click();
+	await page
+		.getByRole( 'button', { name: 'Transparent', exact: true } )
+		.click();
+	await expect( editorBlock ).toHaveAttribute(
+		'data-od-hc-preview',
+		'background'
+	);
+	await page.getByRole( 'button', { name: 'Preview State' } ).click();
+	await page.getByText( 'Scrolled', { exact: true } ).click();
+	await expect( editorBlock ).toHaveCSS(
+		'background-color',
+		'rgba(0, 0, 0, 0)'
+	);
+
+	await page.evaluate( async ( templateId ) => {
+		const { data, blocks } = window.wp;
+		const content = blocks.serialize(
+			data.select( 'core/block-editor' ).getBlocks()
+		);
+		await data.dispatch( 'core' ).saveEntityRecord(
+			'postType',
+			'wp_template',
+			{
+				id: templateId,
+				content,
+			},
+			{ throwOnError: true }
+		);
+	}, id );
+	await page.reload();
+	await expect(
+		editorBlock.locator( '.wp-block-template-part' ).first()
+	).toBeVisible();
+	const saved = await page.evaluate( () => {
+		const wrapper = window.wp.data
+			.select( 'core/block-editor' )
+			.getBlocks()[ 0 ];
+		return [
+			wrapper.isValid,
+			wrapper.attributes.positionType,
+			wrapper.innerBlocks[ 0 ].name,
+			wrapper.attributes.initialAppearance.backgroundColor.type,
+			wrapper.attributes.preview,
+		];
+	} );
+	expect( saved ).toEqual( [
+		true,
+		'fixed',
+		'core/template-part',
+		'transparent',
+		undefined,
+	] );
+} );

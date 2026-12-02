@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-02T03:42:36+00:00\n"
-"Project-Id-Version: OD Header Controller 0.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/Olein-jp/od-header-controller/issues\n"
+"POT-Creation-Date: 2026-12-02T04:09:19+00:00\n"
+"Project-Id-Version: OD Header Controller 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/od-header-controller\n"
 "X-Domain: od-header-controller\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: od-header-controller.php:5
-msgid "A foundation for controlling the site header."
+msgid "Control the position and scroll appearance of an existing site header."
 msgstr ""
 
 #. Author of the plugin
@@ -37,4 +37,170 @@ msgstr ""
 #. Author URI of the plugin
 #: od-header-controller.php:10
 msgid "https://olein-design.com"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:15
+msgid "Custom palette"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:18
+msgid "Theme palette"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:20
+msgid "Default palette"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:57
+msgid "Transparent"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:65
+msgid "Reset color"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:89
+msgid "Reset value"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:117
+msgid "A background set on an inner block can cover this background. Inner text and link colors take precedence."
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:124
+msgid "Background color"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:130
+msgid "Background opacity (%)"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:141
+msgid "Text color"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:147
+msgid "Backdrop blur (px)"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:151
+msgid "Backdrop blur is visible through a transparent or partly transparent background."
+msgstr ""
+
+#: src/header-controller/edit.js:34
+msgid "Position"
+msgstr ""
+
+#: src/header-controller/edit.js:39
+msgid "Position type"
+msgstr ""
+
+#: src/header-controller/edit.js:44
+msgid "Default"
+msgstr ""
+
+#: src/header-controller/edit.js:48
+msgid "Sticky"
+msgstr ""
+
+#: src/header-controller/edit.js:52
+msgid "Fixed"
+msgstr ""
+
+#: src/header-controller/edit.js:56
+msgid "Absolute"
+msgstr ""
+
+#: src/header-controller/edit.js:66
+msgid "Open the front end to check placement. Ancestor layout and overflow can affect positioning."
+msgstr ""
+
+#: src/header-controller/edit.js:74
+msgid "Placement"
+msgstr ""
+
+#: src/header-controller/edit.js:79
+msgid "Top"
+msgstr ""
+
+#: src/header-controller/edit.js:83
+msgid "Bottom"
+msgstr ""
+
+#: src/header-controller/edit.js:100
+msgid "Offset"
+msgstr ""
+
+#: src/header-controller/edit.js:117
+msgid "Offset unit"
+msgstr ""
+
+#: src/header-controller/edit.js:137
+msgid "Z-index"
+msgstr ""
+
+#: src/header-controller/edit.js:138
+msgid "Try 100 if the header appears beneath other content."
+msgstr ""
+
+#: src/header-controller/edit.js:164
+msgid "Reset z-index"
+msgstr ""
+
+#: src/header-controller/edit.js:171
+msgid "Overlay Content"
+msgstr ""
+
+#: src/header-controller/edit.js:224
+msgid "Preview State"
+msgstr ""
+
+#: src/header-controller/edit.js:227
+msgid "Initial"
+msgstr ""
+
+#: src/header-controller/edit.js:232
+msgid "Scrolled"
+msgstr ""
+
+#: src/header-controller/edit.js:246
+msgid "Scroll State"
+msgstr ""
+
+#: src/header-controller/edit.js:251
+msgid "Enable Scroll State"
+msgstr ""
+
+#: src/header-controller/edit.js:265
+msgid "Scroll threshold (px)"
+msgstr ""
+
+#: src/header-controller/edit.js:282
+msgid "Initial Appearance"
+msgstr ""
+
+#: src/header-controller/edit.js:291
+msgid "Scrolled Appearance"
+msgstr ""
+
+#: src/header-controller/edit.js:301
+msgid "Transition"
+msgstr ""
+
+#: src/header-controller/edit.js:307
+msgid "Enable transition"
+msgstr ""
+
+#: src/header-controller/edit.js:322
+msgid "Duration (ms)"
+msgstr ""
+
+#: src/header-controller/block.json
+msgctxt "block title"
+msgid "Header Controller"
+msgstr ""
+
+#: src/header-controller/block.json
+msgctxt "block description"
+msgid "Control the position and scroll appearance of an existing site header."
 msgstr ""

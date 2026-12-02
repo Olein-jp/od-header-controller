@@ -2,9 +2,9 @@
 /**
  * Plugin Name: OD Header Controller
  * Plugin URI: https://github.com/Olein-jp/od-header-controller
- * Description: A foundation for controlling the site header.
- * Version: 0.0.0
- * Requires at least: 5.9
+ * Description: Control the position and scroll appearance of an existing site header.
+ * Version: 0.1.0
+ * Requires at least: 7.1
  * Requires PHP: 7.4
  * Author: Koji Kuno
  * Author URI: https://olein-design.com
@@ -19,24 +19,28 @@
 
 namespace OD_Header_Controller;
 
-use Inc2734\WP_GitHub_Plugin_Updater\Bootstrap;
-
 defined( 'ABSPATH' ) || exit;
 
-add_action( 'init', __NAMESPACE__ . '\\init' );
+require_once __DIR__ . '/includes/render.php';
+
+add_action( 'init', __NAMESPACE__ . '\\register_block' );
 
 /**
- * 翻訳の読み込み先を登録し、GitHub Releases からの更新を有効にする。
+ * ブロックと翻訳の読み込み先を登録する。
  */
-function init() {
+function register_block() {
 	load_plugin_textdomain( 'od-header-controller', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 
-	$autoload = __DIR__ . '/vendor/autoload.php';
-	if ( ! is_readable( $autoload ) ) {
+	$block_path = __DIR__ . '/build/header-controller';
+	if ( ! is_readable( $block_path . '/block.json' ) ) {
 		return;
 	}
 
-	require_once $autoload;
-
-	new Bootstrap( plugin_basename( __FILE__ ), 'Olein-jp', 'od-header-controller' );
+	$block = register_block_type(
+		$block_path,
+		array( 'render_callback' => __NAMESPACE__ . '\\render_header' )
+	);
+	if ( $block ) {
+		wp_set_script_translations( $block->editor_script_handles[0], 'od-header-controller', __DIR__ . '/languages' );
+	}
 }

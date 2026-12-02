@@ -18,8 +18,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      - name: Build plugin ZIP
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check tag version
         shell: bash
         run: |
           version=$(sed -nE 's/^ \* Version: (.*)$/\1/p' od-header-controller.php)
@@ -28,16 +31,9 @@ jobs:
             exit 1
           fi
 
-          stage=$(mktemp -d)
-          plugin="$stage/od-header-controller"
-          mkdir "$plugin"
-          git archive HEAD | tar -x -C "$plugin"
-          composer --working-dir="$plugin" install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress
-          rm "$plugin/composer.json" "$plugin/composer.lock"
-
-          cd "$stage"
-          zip -qr "$GITHUB_WORKSPACE/od-header-controller.zip" od-header-controller
-          unzip -tq "$GITHUB_WORKSPACE/od-header-controller.zip"
+      - run: npm ci
+      - run: npm run build
+      - run: npm run plugin:zip && unzip -tq od-header-controller.zip
 
       - name: Publish release
         env:
