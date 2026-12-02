@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-02T04:09:19+00:00\n"
+"POT-Creation-Date: 2026-12-02T04:44:38+00:00\n"
 "Project-Id-Version: OD Header Controller 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/od-header-controller\n"
 "X-Domain: od-header-controller\n"
@@ -87,111 +87,119 @@ msgstr ""
 msgid "Backdrop blur is visible through a transparent or partly transparent background."
 msgstr ""
 
-#: src/header-controller/edit.js:34
+#: src/header-controller/edit.js:40
 msgid "Position"
 msgstr ""
 
-#: src/header-controller/edit.js:39
+#: src/header-controller/edit.js:45
 msgid "Position type"
 msgstr ""
 
-#: src/header-controller/edit.js:44
+#: src/header-controller/edit.js:50
 msgid "Default"
 msgstr ""
 
-#: src/header-controller/edit.js:48
+#: src/header-controller/edit.js:54
 msgid "Sticky"
 msgstr ""
 
-#: src/header-controller/edit.js:52
+#: src/header-controller/edit.js:58
 msgid "Fixed"
 msgstr ""
 
-#: src/header-controller/edit.js:56
+#: src/header-controller/edit.js:62
 msgid "Absolute"
 msgstr ""
 
-#: src/header-controller/edit.js:66
+#: src/header-controller/edit.js:72
 msgid "Open the front end to check placement. Ancestor layout and overflow can affect positioning."
 msgstr ""
 
-#: src/header-controller/edit.js:74
+#: src/header-controller/edit.js:80
 msgid "Placement"
 msgstr ""
 
-#: src/header-controller/edit.js:79
+#: src/header-controller/edit.js:85
 msgid "Top"
 msgstr ""
 
-#: src/header-controller/edit.js:83
+#: src/header-controller/edit.js:89
 msgid "Bottom"
 msgstr ""
 
-#: src/header-controller/edit.js:100
+#: src/header-controller/edit.js:106
 msgid "Offset"
 msgstr ""
 
-#: src/header-controller/edit.js:117
+#: src/header-controller/edit.js:123
 msgid "Offset unit"
 msgstr ""
 
-#: src/header-controller/edit.js:137
+#: src/header-controller/edit.js:143
 msgid "Z-index"
 msgstr ""
 
-#: src/header-controller/edit.js:138
+#: src/header-controller/edit.js:144
 msgid "Try 100 if the header appears beneath other content."
 msgstr ""
 
-#: src/header-controller/edit.js:164
+#: src/header-controller/edit.js:170
 msgid "Reset z-index"
 msgstr ""
 
-#: src/header-controller/edit.js:171
+#: src/header-controller/edit.js:177
 msgid "Overlay Content"
 msgstr ""
 
-#: src/header-controller/edit.js:224
+#: src/header-controller/edit.js:190
+msgid "Keep anchors and focus visible"
+msgstr ""
+
+#: src/header-controller/edit.js:194
+msgid "Scroll covered anchor links, skip-link destinations, and keyboard focus below this fixed header."
+msgstr ""
+
+#: src/header-controller/edit.js:247
 msgid "Preview State"
 msgstr ""
 
-#: src/header-controller/edit.js:227
+#: src/header-controller/edit.js:250
 msgid "Initial"
 msgstr ""
 
-#: src/header-controller/edit.js:232
+#: src/header-controller/edit.js:255
 msgid "Scrolled"
 msgstr ""
 
-#: src/header-controller/edit.js:246
+#: src/header-controller/edit.js:269
 msgid "Scroll State"
 msgstr ""
 
-#: src/header-controller/edit.js:251
+#: src/header-controller/edit.js:274
 msgid "Enable Scroll State"
 msgstr ""
 
-#: src/header-controller/edit.js:265
+#: src/header-controller/edit.js:288
 msgid "Scroll threshold (px)"
 msgstr ""
 
-#: src/header-controller/edit.js:282
+#: src/header-controller/edit.js:305
 msgid "Initial Appearance"
 msgstr ""
 
-#: src/header-controller/edit.js:291
+#: src/header-controller/edit.js:314
 msgid "Scrolled Appearance"
 msgstr ""
 
-#: src/header-controller/edit.js:301
+#: src/header-controller/edit.js:324
 msgid "Transition"
 msgstr ""
 
-#: src/header-controller/edit.js:307
+#: src/header-controller/edit.js:330
 msgid "Enable transition"
 msgstr ""
 
-#: src/header-controller/edit.js:322
+#: src/header-controller/edit.js:345
 msgid "Duration (ms)"
 msgstr ""
 

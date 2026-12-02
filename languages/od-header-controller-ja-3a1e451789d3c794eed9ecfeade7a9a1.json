@@ -94,6 +94,12 @@
             "Overlay Content": [
                 "\u30b3\u30f3\u30c6\u30f3\u30c4\u306b\u91cd\u306d\u308b"
             ],
+            "Keep anchors and focus visible": [
+                "\u30a2\u30f3\u30ab\u30fc\u3068\u30d5\u30a9\u30fc\u30ab\u30b9\u3092\u898b\u3048\u308b\u4f4d\u7f6e\u306b\u3059\u308b"
+            ],
+            "Scroll covered anchor links, skip-link destinations, and keyboard focus below this fixed header.": [
+                "\u56fa\u5b9a\u30d8\u30c3\u30c0\u30fc\u306b\u96a0\u308c\u308b\u30a2\u30f3\u30ab\u30fc\u3001\u30b9\u30ad\u30c3\u30d7\u30ea\u30f3\u30af\u306e\u79fb\u52d5\u5148\u3001\u30ad\u30fc\u30dc\u30fc\u30c9\u30d5\u30a9\u30fc\u30ab\u30b9\u3092\u30d8\u30c3\u30c0\u30fc\u306e\u76f4\u4e0b\u306b\u88dc\u6b63\u3057\u307e\u3059\u3002"
+            ],
             "Preview State": [
                 "\u30d7\u30ec\u30d3\u30e5\u30fc\u72b6\u614b"
             ],

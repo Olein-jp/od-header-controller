@@ -48,6 +48,25 @@ function od_hc_fixture_wrapper( $attributes, $children, $marker = '' ) {
 		. '</div><!-- /wp:od-header-controller/header-controller -->';
 }
 
+// テスト用サイトで、並列ブラウザーのログインセッションを分ける。
+foreach ( array( 'chromium', 'firefox', 'webkit' ) as $browser ) {
+	foreach ( array( 'admin-bar', 'editor', 'anchors', 'responsive' ) as $scenario ) {
+		$username = 'od-hc-' . $scenario . '-' . $browser;
+		if ( ! username_exists( $username ) ) {
+			$user = wp_insert_user(
+				array(
+					'user_login' => $username,
+					'user_pass'  => 'password',
+					'role'       => 'administrator',
+				)
+			);
+			if ( is_wp_error( $user ) ) {
+				throw new RuntimeException( $user->get_error_message() );
+			}
+		}
+	}
+}
+
 $navigation = '<!-- wp:navigation {"overlayMenu":"always"} -->'
 	. '<!-- wp:navigation-link {"label":"Example menu link","url":"#target"} /-->'
 	. '<!-- wp:navigation-link {"label":"Second menu link","url":"/"} /-->'
@@ -96,11 +115,29 @@ $cases    = array(
 			'<!-- wp:paragraph --><p>Second controller</p><!-- /wp:paragraph -->',
 			'od-hc-second'
 		),
+	'anchor-offset'    => od_hc_fixture_wrapper(
+		array( 'positionType' => 'fixed', 'zIndex' => 100, 'overlayContent' => true, 'targetOffsetEnabled' => true ),
+		$header
+	) . od_hc_fixture_wrapper(
+		array( 'positionType' => 'fixed', 'zIndex' => 101, 'overlayContent' => true, 'targetOffsetEnabled' => true, 'offset' => '20px' ),
+		'<!-- wp:paragraph --><p style="margin:0;padding:30px 0">Second fixed header</p><!-- /wp:paragraph -->'
+	) . '<!-- wp:spacer {"height":"250px"} --><div style="height:250px" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->',
 	'editor'           => $header,
 	'unused'           => '',
 );
 foreach ( $cases as $scenario => $content ) {
 	$slug = 'od-hc-' . $scenario;
 	od_hc_fixture_post( 'page', $slug, '' );
-	od_hc_fixture_post( 'wp_template', 'page-' . $slug, $content . $main );
+	$body = $main;
+	if ( 'anchor-offset' === $scenario ) {
+		$body = str_replace(
+			array( 'Jump to target</a>', '</main>' ),
+			array(
+				'Jump to target</a> <button type="button" id="focus-before">Before focus</button>',
+				'<!-- wp:html --><button type="button" id="focus-target">Focus target</button><!-- /wp:html --></main>',
+			),
+			$body
+		);
+	}
+	od_hc_fixture_post( 'wp_template', 'page-' . $slug, $content . $body );
 }

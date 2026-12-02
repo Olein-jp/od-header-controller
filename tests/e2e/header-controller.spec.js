@@ -4,12 +4,15 @@ const blockName = 'od-header-controller/header-controller';
 const rootSelector = '.wp-block-od-header-controller-header-controller';
 const fixture = ( scenario ) => '/?pagename=od-hc-' + scenario;
 
-async function logIn( page ) {
+async function logIn( page, scenario ) {
+	// WordPress のログインセッションは、同じユーザーへの並列ログインで競合する場合がある。
+	const username = `od-hc-${ scenario }-${ test.info().project.name }`;
 	await page.goto( '/wp-login.php' );
-	await page.locator( '#user_login' ).fill( 'admin' );
+	await page.locator( '#user_login' ).fill( username );
 	await page.locator( '#user_pass' ).fill( 'password' );
 	await page.locator( '#wp-submit' ).click();
-	await expect( page ).toHaveURL( /wp-admin/ );
+	await page.waitForURL( ( url ) => url.pathname.startsWith( '/wp-admin/' ) );
+	await expect( page.locator( '#wpadminbar' ) ).toBeAttached();
 }
 
 test( 'keeps the default header in flow and loads assets only when used', async ( {
@@ -179,7 +182,7 @@ test( 'keeps the core mobile menu usable with backdrop blur', async ( {
 test( 'adjusts top placement for the admin bar and preserves bottom offset', async ( {
 	page,
 } ) => {
-	await logIn( page );
+	await logIn( page, 'admin-bar' );
 	for ( const width of [ 1440, 1024, 783, 782, 768, 601, 600, 390, 320 ] ) {
 		await page.setViewportSize( { width, height: 780 } );
 		await page.goto( fixture( 'fixed' ) );
@@ -276,7 +279,7 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 		browserName !== 'chromium',
 		'共有するテスト用テンプレートへの書き込みは Chromium で実行する。'
 	);
-	await logIn( page );
+	await logIn( page, 'editor' );
 	const theme = process.env.OD_HC_TEST_THEME || 'twentytwentyfive';
 	const id = theme + '//page-od-hc-editor';
 	await page.goto(
@@ -389,4 +392,95 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 		'transparent',
 		undefined,
 	] );
+} );
+
+async function distanceFromFixedHeaders( page, selector ) {
+	return page.locator( selector ).evaluate( ( target ) => {
+		const edges = Array.from(
+			document.querySelectorAll(
+				'[data-od-hc-target-offset] > .od-hc-positioner'
+			),
+			( header ) => header.getBoundingClientRect().bottom
+		);
+		return target.getBoundingClientRect().top - Math.max( ...edges );
+	} );
+}
+
+test( 'offsets anchors and the skip link using the lowest fixed edge', async ( {
+	page,
+} ) => {
+	await page.goto( fixture( 'scrolled' ) + '#target' );
+	await expect
+		.poll( () =>
+			page.locator( '#target' ).evaluate( ( target ) => {
+				const margin =
+					window.getComputedStyle( target ).scrollMarginTop;
+				return Math.abs(
+					target.getBoundingClientRect().top -
+						( parseFloat( margin ) || 0 )
+				);
+			} )
+		)
+		.toBeLessThan( 8 );
+	await page.goto( fixture( 'anchor-offset' ) + '#target' );
+	await expect
+		.poll( () => distanceFromFixedHeaders( page, '#target' ) )
+		.toBeGreaterThanOrEqual( -1 );
+	await expect
+		.poll( () => distanceFromFixedHeaders( page, '#target' ) )
+		.toBeLessThan( 8 );
+
+	await page.goto( fixture( 'unused' ) );
+	await page.goBack();
+	await expect
+		.poll( () => distanceFromFixedHeaders( page, '#target' ) )
+		.toBeGreaterThanOrEqual( -1 );
+
+	await page.goto( fixture( 'anchor-offset' ) );
+	await page.locator( '#wp-skip-link' ).focus();
+	await expect( page.locator( '#wp-skip-link' ) ).toBeFocused();
+	await page.keyboard.press( 'Enter' );
+	await expect( page ).toHaveURL( /#main$/ );
+	await expect
+		.poll( () => distanceFromFixedHeaders( page, '#main' ) )
+		.toBeGreaterThanOrEqual( -1 );
+} );
+
+test( 'keeps keyboard focus and anchors visible as headers resize and the mobile admin bar scrolls away', async ( {
+	page,
+	browserName,
+} ) => {
+	await logIn( page, 'anchors' );
+	await page.setViewportSize( { width: 390, height: 720 } );
+	await page.goto( fixture( 'anchor-offset' ) + '#target' );
+	await expect
+		.poll( () => distanceFromFixedHeaders( page, '#target' ) )
+		.toBeGreaterThanOrEqual( -1 );
+	await expect
+		.poll( () =>
+			page
+				.locator( '#wpadminbar' )
+				.evaluate( ( bar ) => bar.getBoundingClientRect().bottom )
+		)
+		.toBeLessThan( 0 );
+	await page.locator( '.od-hc-test-row' ).evaluate( ( row ) => {
+		row.style.paddingBottom = '110px';
+	} );
+	await expect
+		.poll( () => distanceFromFixedHeaders( page, '#target' ) )
+		.toBeGreaterThanOrEqual( -1 );
+
+	await page.locator( '#focus-before' ).evaluate( ( link ) => {
+		link.focus( { preventScroll: true } );
+		window.scrollBy(
+			0,
+			document.getElementById( 'focus-target' ).getBoundingClientRect()
+				.top - 15
+		);
+	} );
+	await page.keyboard.press( browserName === 'webkit' ? 'Alt+Tab' : 'Tab' );
+	await expect( page.locator( '#focus-target' ) ).toBeFocused();
+	await expect
+		.poll( () => distanceFromFixedHeaders( page, '#focus-target' ) )
+		.toBeGreaterThanOrEqual( -1 );
 } );

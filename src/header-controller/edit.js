@@ -23,8 +23,14 @@ import { previewAppearance } from './settings';
 const units = [ 'px', 'rem', 'em' ];
 
 function PositionControls( { attributes, setAttributes } ) {
-	const { positionType, placement, offset, zIndex, overlayContent } =
-		attributes;
+	const {
+		positionType,
+		placement,
+		offset,
+		zIndex,
+		overlayContent,
+		targetOffsetEnabled,
+	} = attributes;
 	const [ , amount = '0', unit = 'px' ] =
 		offset.match(
 			/^(-?(?:\d{1,6}(?:\.\d{1,4})?|\.\d{1,4}))(px|rem|em)$/
@@ -175,6 +181,23 @@ function PositionControls( { attributes, setAttributes } ) {
 						checked={ overlayContent }
 						onChange={ ( value ) =>
 							setAttributes( { overlayContent: value } )
+						}
+					/>
+				) }
+				{ positionType === 'fixed' && placement === 'top' && (
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Keep anchors and focus visible',
+							'od-header-controller'
+						) }
+						help={ __(
+							'Scroll covered anchor links, skip-link destinations, and keyboard focus below this fixed header.',
+							'od-header-controller'
+						) }
+						checked={ targetOffsetEnabled }
+						onChange={ ( value ) =>
+							setAttributes( { targetOffsetEnabled: value } )
 						}
 					/>
 				) }

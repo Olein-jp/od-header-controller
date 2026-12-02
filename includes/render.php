@@ -108,6 +108,10 @@ function render_header( $attributes, $content ) {
 		$root->set_attribute( 'data-overlay', true === ( $attributes['overlayContent'] ?? false ) ? 'true' : 'false' );
 	}
 
+	if ( true === ( $attributes['targetOffsetEnabled'] ?? false ) ) {
+		$root->set_attribute( 'data-od-hc-target-offset', true );
+	}
+
 	$initial        = appearance_values( $attributes['initialAppearance'] ?? array() );
 	$scrolled       = array();
 	$scroll_enabled = true === ( $attributes['scrollStateEnabled'] ?? false );

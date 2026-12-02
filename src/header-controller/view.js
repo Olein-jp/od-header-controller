@@ -1,8 +1,12 @@
+import { watchScrollTargets } from './scroll-target';
+
 const selector = '.wp-block-od-header-controller-header-controller';
 const scrollHeaders = [];
 const topHeaders = [];
 const adminBar = document.getElementById( 'wpadminbar' );
 const observedHeaders = new Map();
+const targetHeaders = [];
+let refreshScrollTarget;
 const observer =
 	typeof window.ResizeObserver === 'function'
 		? new window.ResizeObserver( ( entries ) => {
@@ -10,7 +14,11 @@ const observer =
 					if ( target === adminBar ) {
 						refreshGeometry();
 					} else {
-						updateHeight( observedHeaders.get( target ), target );
+						const root = observedHeaders.get( target );
+						if ( root.dataset.overlay === 'false' ) {
+							updateHeight( root, target );
+						}
+						refreshScrollTarget?.();
 					}
 				}
 			} )
@@ -75,8 +83,11 @@ function refreshGeometry() {
 	}
 
 	for ( const [ positioner, root ] of observedHeaders ) {
-		updateHeight( root, positioner );
+		if ( root.dataset.overlay === 'false' ) {
+			updateHeight( root, positioner );
+		}
 	}
+	refreshScrollTarget?.();
 }
 
 for ( const root of document.querySelectorAll( selector ) ) {
@@ -88,7 +99,15 @@ for ( const root of document.querySelectorAll( selector ) ) {
 	const positioner = root.querySelector( ':scope > .od-hc-positioner' );
 	if ( positioner && ( overlay === 'true' || observer ) ) {
 		root.setAttribute( 'data-od-hc-ready', '' );
-		if ( overlay === 'false' ) {
+
+		const adjustsTargets =
+			position === 'fixed' &&
+			placement === 'top' &&
+			root.hasAttribute( 'data-od-hc-target-offset' );
+		if ( adjustsTargets ) {
+			targetHeaders.push( positioner );
+		}
+		if ( observer && ( overlay === 'false' || adjustsTargets ) ) {
 			observedHeaders.set( positioner, root );
 			observer.observe( positioner, { box: 'border-box' } );
 		}
@@ -103,10 +122,16 @@ for ( const root of document.querySelectorAll( selector ) ) {
 	}
 }
 
+if ( targetHeaders.length ) {
+	refreshScrollTarget = watchScrollTargets( targetHeaders, selector );
+}
+
 refreshGeometry();
 
 if ( topHeaders.length ) {
 	observer?.observe( adminBar );
+}
+if ( topHeaders.length || targetHeaders.length ) {
 	window.addEventListener( 'resize', refreshGeometry );
 }
 
