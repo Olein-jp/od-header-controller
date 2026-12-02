@@ -35,14 +35,18 @@ describe( 'appearance settings', () => {
 					backgroundColor: { type: 'preset', value: 'base' },
 					backgroundOpacity: 100,
 					backdropBlur: 12,
+					paddingTop: 20,
+					paddingBottom: 8,
 				},
-				{ backgroundOpacity: 0 }
+				{ backgroundOpacity: 0, paddingTop: 0 }
 			)
 		).toEqual( {
 			'--od-hc-background': 'var(--wp--preset--color--base)',
 			'--od-hc-opacity': '0%',
 			'--od-hc-color': undefined,
 			'--od-hc-blur': '12px',
+			'--od-hc-padding-top': '0px',
+			'--od-hc-padding-bottom': '8px',
 		} );
 	} );
 } );

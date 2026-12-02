@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-02T04:52:56+00:00\n"
+"POT-Creation-Date: 2026-12-02T05:08:19+00:00\n"
 "Project-Id-Version: OD Header Controller 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/od-header-controller\n"
 "X-Domain: od-header-controller\n"
@@ -87,47 +87,55 @@ msgstr ""
 msgid "Backdrop blur is visible through a transparent or partly transparent background."
 msgstr ""
 
-#: src/header-controller/edit.js:59
+#: src/header-controller/appearance-controls.js:157
+msgid "Top padding (px)"
+msgstr ""
+
+#: src/header-controller/appearance-controls.js:163
+msgid "Bottom padding (px)"
+msgstr ""
+
+#: src/header-controller/edit.js:61
 msgid "Preview State"
 msgstr ""
 
-#: src/header-controller/edit.js:62
+#: src/header-controller/edit.js:64
 msgid "Initial"
 msgstr ""
 
-#: src/header-controller/edit.js:67
+#: src/header-controller/edit.js:69
 msgid "Scrolled"
 msgstr ""
 
-#: src/header-controller/edit.js:81
+#: src/header-controller/edit.js:83
 msgid "Scroll State"
 msgstr ""
 
-#: src/header-controller/edit.js:86
+#: src/header-controller/edit.js:88
 msgid "Enable Scroll State"
 msgstr ""
 
-#: src/header-controller/edit.js:100
+#: src/header-controller/edit.js:102
 msgid "Scroll threshold (px)"
 msgstr ""
 
-#: src/header-controller/edit.js:117
+#: src/header-controller/edit.js:119
 msgid "Initial Appearance"
 msgstr ""
 
-#: src/header-controller/edit.js:126
+#: src/header-controller/edit.js:128
 msgid "Scrolled Appearance"
 msgstr ""
 
-#: src/header-controller/edit.js:136
+#: src/header-controller/edit.js:138
 msgid "Transition"
 msgstr ""
 
-#: src/header-controller/edit.js:142
+#: src/header-controller/edit.js:144
 msgid "Enable transition"
 msgstr ""
 
-#: src/header-controller/edit.js:157
+#: src/header-controller/edit.js:159
 msgid "Duration (ms)"
 msgstr ""
 

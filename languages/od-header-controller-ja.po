@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: OD Header Controller 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/od-header-"
 "controller\n"
-"POT-Creation-Date: 2026-12-02T04:52:56+00:00\n"
+"POT-Creation-Date: 2026-12-02T05:08:19+00:00\n"
 "PO-Revision-Date: 2026-12-02 13:00+0900\n"
 "Last-Translator: OD Header Controller contributors\n"
 "Language-Team: Japanese\n"
@@ -94,47 +94,55 @@ msgid ""
 "background."
 msgstr "背景が透明または半透明の場合に、ぼかしが見えます。"
 
-#: src/header-controller/edit.js:59
+#: src/header-controller/appearance-controls.js:157
+msgid "Top padding (px)"
+msgstr "上の余白（px）"
+
+#: src/header-controller/appearance-controls.js:163
+msgid "Bottom padding (px)"
+msgstr "下の余白（px）"
+
+#: src/header-controller/edit.js:61
 msgid "Preview State"
 msgstr "プレビュー状態"
 
-#: src/header-controller/edit.js:62
+#: src/header-controller/edit.js:64
 msgid "Initial"
 msgstr "初期状態"
 
-#: src/header-controller/edit.js:67
+#: src/header-controller/edit.js:69
 msgid "Scrolled"
 msgstr "スクロール後"
 
-#: src/header-controller/edit.js:81
+#: src/header-controller/edit.js:83
 msgid "Scroll State"
 msgstr "スクロール状態"
 
-#: src/header-controller/edit.js:86
+#: src/header-controller/edit.js:88
 msgid "Enable Scroll State"
 msgstr "スクロール状態を有効にする"
 
-#: src/header-controller/edit.js:100
+#: src/header-controller/edit.js:102
 msgid "Scroll threshold (px)"
 msgstr "スクロールのしきい値（px）"
 
-#: src/header-controller/edit.js:117
+#: src/header-controller/edit.js:119
 msgid "Initial Appearance"
 msgstr "初期状態の外観"
 
-#: src/header-controller/edit.js:126
+#: src/header-controller/edit.js:128
 msgid "Scrolled Appearance"
 msgstr "スクロール後の外観"
 
-#: src/header-controller/edit.js:136
+#: src/header-controller/edit.js:138
 msgid "Transition"
 msgstr "トランジション"
 
-#: src/header-controller/edit.js:142
+#: src/header-controller/edit.js:144
 msgid "Enable transition"
 msgstr "トランジションを有効にする"
 
-#: src/header-controller/edit.js:157
+#: src/header-controller/edit.js:159
 msgid "Duration (ms)"
 msgstr "切り替え時間（ms）"
 
@@ -255,7 +263,10 @@ msgstr "下方向にスクロールすると隠す"
 msgid ""
 "The header returns when scrolling up or reaching the top. It stays visible "
 "while it has keyboard focus or its navigation menu is open."
-msgstr "上方向にスクロールするかページ先頭に戻ると、ヘッダーが再表示されます。キーボードフォーカスがある間やナビゲーションメニューが開いている間は表示を保ちます。"
+msgstr ""
+"上方向にスクロールするかページ先頭に戻ると、ヘッダーが再表示されます。キー"
+"ボードフォーカスがある間やナビゲーションメニューが開いている間は表示を保ちま"
+"す。"
 
 #: src/header-controller/block.json
 msgctxt "block title"

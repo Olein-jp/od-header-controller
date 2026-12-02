@@ -80,6 +80,25 @@
 		color: var(--od-hc-color);
 	}
 
+	@each $edge in top, bottom {
+
+		&[data-position]:not([data-scroll-state="scrolled"]) {
+			--od-hc-padding-#{$edge}: var(--od-hc-initial-padding-#{$edge});
+		}
+
+		&[data-scroll-state="scrolled"] {
+			--od-hc-padding-#{$edge}: var(--od-hc-scrolled-padding-#{$edge}, var(--od-hc-initial-padding-#{$edge}));
+		}
+
+		&.od-hc-appearance[data-od-hc-preview~="padding-#{$edge}"],
+		&.od-hc-appearance[data-od-hc-initial~="padding-#{$edge}"]:not([data-scroll-state="scrolled"]),
+		&[data-od-hc-initial~="padding-#{$edge}"]:not([data-scroll-state="scrolled"]) > .od-hc-positioner.od-hc-appearance,
+		&.od-hc-appearance[data-od-hc-scrolled~="padding-#{$edge}"][data-scroll-state="scrolled"],
+		&[data-od-hc-scrolled~="padding-#{$edge}"][data-scroll-state="scrolled"] > .od-hc-positioner.od-hc-appearance {
+			padding-#{$edge}: var(--od-hc-padding-#{$edge});
+		}
+	}
+
 	// ぼかしによる包含ブロックを疑似要素に閉じ込める。
 	&[data-position="default"][data-od-hc-blur],
 	&[data-od-hc-preview~="blur"],

@@ -46,6 +46,12 @@
             "Backdrop blur is visible through a transparent or partly transparent background.": [
                 "\u80cc\u666f\u304c\u900f\u660e\u307e\u305f\u306f\u534a\u900f\u660e\u306e\u5834\u5408\u306b\u3001\u307c\u304b\u3057\u304c\u898b\u3048\u307e\u3059\u3002"
             ],
+            "Top padding (px)": [
+                "\u4e0a\u306e\u4f59\u767d\uff08px\uff09"
+            ],
+            "Bottom padding (px)": [
+                "\u4e0b\u306e\u4f59\u767d\uff08px\uff09"
+            ],
             "Preview State": [
                 "\u30d7\u30ec\u30d3\u30e5\u30fc\u72b6\u614b"
             ],

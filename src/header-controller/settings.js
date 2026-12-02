@@ -38,10 +38,21 @@ export function previewAppearance( initial, scrolled = {} ) {
 		boundedNumber( scrolled.backdropBlur, 40 ) ??
 		boundedNumber( initial.backdropBlur, 40 );
 
+	const paddingTop =
+		boundedNumber( scrolled.paddingTop, 100 ) ??
+		boundedNumber( initial.paddingTop, 100 );
+	const paddingBottom =
+		boundedNumber( scrolled.paddingBottom, 100 ) ??
+		boundedNumber( initial.paddingBottom, 100 );
+
 	return {
 		'--od-hc-background': background,
 		'--od-hc-color': color,
 		'--od-hc-opacity': opacity === undefined ? undefined : `${ opacity }%`,
 		'--od-hc-blur': blur === undefined ? undefined : `${ blur }px`,
+		'--od-hc-padding-top':
+			paddingTop === undefined ? undefined : `${ paddingTop }px`,
+		'--od-hc-padding-bottom':
+			paddingBottom === undefined ? undefined : `${ paddingBottom }px`,
 	};
 }

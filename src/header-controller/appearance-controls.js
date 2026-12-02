@@ -70,7 +70,7 @@ function AppearanceColor( { isBackground, label, value, onChange, settings } ) {
 
 function AppearanceRange( { label, value, onChange, max, help } ) {
 	return (
-		<div>
+		<div role="group" aria-label={ label }>
 			<RangeControl
 				__next40pxDefaultSize
 				__nextHasNoMarginBottom
@@ -152,6 +152,23 @@ export default function AppearanceControls( { title, value, onChange } ) {
 						'Backdrop blur is visible through a transparent or partly transparent background.',
 						'od-header-controller'
 					) }
+				/>
+				<AppearanceRange
+					label={ __( 'Top padding (px)', 'od-header-controller' ) }
+					value={ value.paddingTop }
+					onChange={ ( padding ) => update( 'paddingTop', padding ) }
+					max={ 100 }
+				/>
+				<AppearanceRange
+					label={ __(
+						'Bottom padding (px)',
+						'od-header-controller'
+					) }
+					value={ value.paddingBottom }
+					onChange={ ( padding ) =>
+						update( 'paddingBottom', padding )
+					}
+					max={ 100 }
 				/>
 			</div>
 		</PanelBody>

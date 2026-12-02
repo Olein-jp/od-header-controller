@@ -44,11 +44,32 @@ function updateHeight( root, positioner ) {
 
 function updateScroll() {
 	const y = window.scrollY;
-	for ( const { root, threshold } of scrollHeaders ) {
+	let layoutChanged = false;
+	for ( const {
+		root,
+		threshold,
+		positioner,
+		changesPadding,
+	} of scrollHeaders ) {
 		const state = y > threshold ? 'scrolled' : 'initial';
-		if ( state !== root.dataset.scrollState ) {
-			root.dataset.scrollState = state;
+		if ( state === root.dataset.scrollState ) {
+			continue;
 		}
+
+		root.dataset.scrollState = state;
+		if ( changesPadding ) {
+			const positioned = root.hasAttribute( 'data-od-hc-ready' );
+			const reservesSpace = root.dataset.overlay === 'false';
+			if ( positioned && reservesSpace ) {
+				updateHeight( root, positioner );
+			}
+			layoutChanged ||= ! positioned || reservesSpace;
+		}
+	}
+
+	// 余白と予約領域を同じフレームで更新し、自動スクロール補正による状態の再切り替えを防ぐ。
+	if ( layoutChanged && window.scrollY !== y ) {
+		window.scrollTo( { top: y, behavior: 'instant' } );
 	}
 
 	if ( topHeaders.length ) {
@@ -115,12 +136,30 @@ function refreshGeometry() {
 
 const headers = Array.from( document.querySelectorAll( selector ), ( root ) => {
 	const { position, odHcThreshold } = root.dataset;
+	const positioner = root.querySelector( ':scope > .od-hc-positioner' );
 	if ( odHcThreshold !== undefined ) {
-		scrollHeaders.push( { root, threshold: Number( odHcThreshold ) } );
+		const changesPadding = [ 'top', 'bottom' ].some( ( edge ) => {
+			const scrolled = root.style.getPropertyValue(
+				`--od-hc-scrolled-padding-${ edge }`
+			);
+			return (
+				scrolled &&
+				scrolled !==
+					root.style.getPropertyValue(
+						`--od-hc-initial-padding-${ edge }`
+					)
+			);
+		} );
+		scrollHeaders.push( {
+			root,
+			positioner,
+			changesPadding,
+			threshold: Number( odHcThreshold ),
+		} );
 	}
 	return {
 		root,
-		positioner: root.querySelector( ':scope > .od-hc-positioner' ),
+		positioner,
 		basePosition: position,
 		baseOffset: root.style.getPropertyValue( '--od-hc-offset' ),
 		responsive: root.hasAttribute( 'data-od-hc-responsive' ),

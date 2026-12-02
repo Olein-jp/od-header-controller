@@ -55,6 +55,8 @@ function bounded_integer( $value, $max, $min = 0 ) {
 function appearance_values( $appearance ) {
 	$opacity = bounded_integer( $appearance['backgroundOpacity'] ?? null, 100 );
 	$blur    = bounded_integer( $appearance['backdropBlur'] ?? null, 40 );
+	$top     = bounded_integer( $appearance['paddingTop'] ?? null, 100 );
+	$bottom  = bounded_integer( $appearance['paddingBottom'] ?? null, 100 );
 
 	return array_filter(
 		array(
@@ -62,6 +64,8 @@ function appearance_values( $appearance ) {
 			'background-opacity' => null === $opacity ? null : $opacity . '%',
 			'color'              => color_value( $appearance['textColor'] ?? null, false ),
 			'backdrop-blur'      => null === $blur ? null : $blur . 'px',
+			'padding-top'        => null === $top ? null : $top . 'px',
+			'padding-bottom'     => null === $bottom ? null : $bottom . 'px',
 		),
 		static function ( $value ) {
 			return null !== $value && '' !== $value;
@@ -187,7 +191,7 @@ function render_header( $attributes, $content ) {
 		'initial'  => $initial,
 		'scrolled' => $scrolled + $initial,
 	) as $state => $values ) {
-		$properties = array_intersect( array( 'background-color', 'color' ), array_keys( $values ) );
+		$properties = array_intersect( array( 'background-color', 'color', 'padding-top', 'padding-bottom' ), array_keys( $values ) );
 		if ( $properties && ( 'initial' === $state || $scroll_enabled ) ) {
 			$root->set_attribute( 'data-od-hc-' . $state, implode( ' ', $properties ) );
 		}

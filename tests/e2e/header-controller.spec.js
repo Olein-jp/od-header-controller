@@ -357,6 +357,16 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 		'rgba(0, 0, 0, 0)'
 	);
 
+	const padding = page.getByRole( 'group', { name: 'Top padding (px)' } );
+	await padding.getByRole( 'spinbutton' ).fill( '24' );
+	await expect( editorBlock ).toHaveCSS( 'padding-top', '24px' );
+	await padding.getByRole( 'button', { name: 'Reset value' } ).click();
+	await expect( editorBlock ).not.toHaveAttribute(
+		'data-od-hc-preview',
+		/padding-top/
+	);
+	await padding.getByRole( 'spinbutton' ).fill( '24' );
+
 	await page
 		.getByRole( 'region', { name: 'Editor settings' } )
 		.getByRole( 'tab', { name: 'Settings' } )
@@ -400,6 +410,7 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 			wrapper.attributes.preview,
 			wrapper.attributes.responsivePosition.mobile,
 			wrapper.attributes.hideOnScroll,
+			wrapper.attributes.initialAppearance.paddingTop,
 		];
 	} );
 	expect( saved ).toEqual( [
@@ -410,6 +421,7 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 		undefined,
 		{ position: 'default', offset: '12px' },
 		true,
+		24,
 	] );
 } );
 
@@ -638,3 +650,58 @@ test( 'keeps a direction-controlled header visible during keyboard focus and nav
 	await expect( opener ).toBeFocused();
 	await expect( host ).toHaveCSS( 'opacity', '1' );
 } );
+
+for ( const mode of [ 'fixed', 'sticky' ] ) {
+	test( `reserves content space when state-specific padding changes near the threshold (${ mode })`, async ( {
+		page,
+	} ) => {
+		await page.setViewportSize( { width: 390, height: 720 } );
+		await page.goto( fixture( 'padding-' + mode ) );
+		await page.evaluate( () => document.fonts.ready );
+		const root = page.locator( rootSelector );
+		const host =
+			mode === 'fixed' ? root.locator( '.od-hc-positioner' ) : root;
+		const row = root.locator( '.od-hc-test-row' );
+		await expect( host ).toHaveCSS( 'padding-top', '30px' );
+		await expect( host ).toHaveCSS( 'padding-bottom', '18px' );
+		const initialHeight = ( await host.boundingBox() ).height;
+
+		await root.evaluate( ( node ) => {
+			node.dataset.testStateChanges = '0';
+			const observer = new window.MutationObserver( ( records ) => {
+				node.dataset.testStateChanges = String(
+					Number( node.dataset.testStateChanges ) + records.length
+				);
+			} );
+			observer.observe( node, {
+				attributeFilter: [ 'data-scroll-state' ],
+			} );
+		} );
+
+		await page.evaluate( () => window.scrollTo( 0, 151 ) );
+		await expect( root ).toHaveAttribute( 'data-scroll-state', 'scrolled' );
+		await expect( host ).toHaveCSS( 'padding-top', '0px' );
+		await expect( host ).toHaveCSS( 'padding-bottom', '18px' );
+		await expect( row ).toHaveCSS( 'padding-top', '16px' );
+		await expect
+			.poll( async () => ( await root.boundingBox() ).height )
+			.toBeCloseTo( initialHeight - 30 );
+		await expect
+			.poll( () => page.evaluate( () => window.scrollY ) )
+			.toBe( 151 );
+		await expect( root ).toHaveAttribute( 'data-test-state-changes', '1' );
+
+		await page.getByRole( 'button', { name: 'Open menu' } ).focus();
+		await page.keyboard.press( 'Enter' );
+		await expect( page.getByRole( 'dialog' ) ).toBeVisible();
+		await page.keyboard.press( 'Escape' );
+		await expect( page.getByRole( 'dialog' ) ).toBeHidden();
+
+		await page.evaluate( () => window.scrollTo( 0, 150 ) );
+		await expect( root ).toHaveAttribute( 'data-scroll-state', 'initial' );
+		await expect
+			.poll( async () => ( await root.boundingBox() ).height )
+			.toBeCloseTo( initialHeight );
+		await expect( root ).toHaveAttribute( 'data-test-state-changes', '2' );
+	} );
+}

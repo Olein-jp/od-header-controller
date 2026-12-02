@@ -102,6 +102,13 @@ $scrolled = array(
 	),
 	'transitionEnabled'  => true,
 );
+$padding  = array(
+	'zIndex'             => 100,
+	'scrollStateEnabled' => true,
+	'scrollThreshold'    => 150,
+	'initialAppearance'  => array( 'paddingTop' => 30, 'paddingBottom' => 18 ),
+	'scrolledAppearance' => array( 'paddingTop' => 0 ),
+);
 $cases    = array(
 	'default'          => od_hc_fixture_wrapper( array(), $header ),
 	'sticky'           => od_hc_fixture_wrapper( array( 'positionType' => 'sticky', 'zIndex' => 100 ), $header ),
@@ -115,6 +122,8 @@ $cases    = array(
 			'<!-- wp:paragraph --><p>Second controller</p><!-- /wp:paragraph -->',
 			'od-hc-second'
 		),
+	'padding-fixed'    => od_hc_fixture_wrapper( array( 'positionType' => 'fixed' ) + $padding, $header ),
+	'padding-sticky'   => od_hc_fixture_wrapper( array( 'positionType' => 'sticky' ) + $padding, $header ),
 	'anchor-offset'    => od_hc_fixture_wrapper(
 		array( 'positionType' => 'fixed', 'zIndex' => 100, 'overlayContent' => true, 'targetOffsetEnabled' => true ),
 		$header
