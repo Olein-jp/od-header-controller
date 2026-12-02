@@ -38,4 +38,7 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" od-header-controller.zip --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --notes-from-tag
+        run: |
+          notes="$RUNNER_TEMP/od-header-controller-release-notes.md"
+          git for-each-ref --format='%(contents)' "refs/tags/$GITHUB_REF_NAME" > "$notes"
+          gh release create "$GITHUB_REF_NAME" od-header-controller.zip --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$notes"
