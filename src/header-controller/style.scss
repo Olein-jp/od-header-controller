@@ -5,6 +5,10 @@
 		z-index: var(--od-hc-z-index, auto);
 	}
 
+	&:is([data-position="default"], [data-position="sticky"]) > .od-hc-positioner {
+		display: contents;
+	}
+
 	&[data-od-hc-ready][data-overlay="false"] {
 		min-height: var(--od-hc-header-height, 0px);
 	}
@@ -57,9 +61,9 @@
 	// 設定された項目だけを適用し、未指定の外観はテーマのカスケードに委ねる。
 	&.od-hc-appearance[data-od-hc-preview~="background"],
 	&.od-hc-appearance[data-od-hc-initial~="background-color"]:not([data-scroll-state="scrolled"]),
-	&[data-od-hc-initial~="background-color"]:not([data-scroll-state="scrolled"]) > .od-hc-positioner,
+	&[data-od-hc-initial~="background-color"]:not([data-scroll-state="scrolled"]) > .od-hc-positioner.od-hc-appearance,
 	&.od-hc-appearance[data-od-hc-scrolled~="background-color"][data-scroll-state="scrolled"],
-	&[data-od-hc-scrolled~="background-color"][data-scroll-state="scrolled"] > .od-hc-positioner {
+	&[data-od-hc-scrolled~="background-color"][data-scroll-state="scrolled"] > .od-hc-positioner.od-hc-appearance {
 		background-color: var(--od-hc-background);
 
 		@supports (background-color: color-mix(in srgb, white 50%, transparent)) {
@@ -70,22 +74,22 @@
 
 	&.od-hc-appearance[data-od-hc-preview~="text"],
 	&.od-hc-appearance[data-od-hc-initial~="color"]:not([data-scroll-state="scrolled"]),
-	&[data-od-hc-initial~="color"]:not([data-scroll-state="scrolled"]) > .od-hc-positioner,
+	&[data-od-hc-initial~="color"]:not([data-scroll-state="scrolled"]) > .od-hc-positioner.od-hc-appearance,
 	&.od-hc-appearance[data-od-hc-scrolled~="color"][data-scroll-state="scrolled"],
-	&[data-od-hc-scrolled~="color"][data-scroll-state="scrolled"] > .od-hc-positioner {
+	&[data-od-hc-scrolled~="color"][data-scroll-state="scrolled"] > .od-hc-positioner.od-hc-appearance {
 		color: var(--od-hc-color);
 	}
 
 	// ぼかしによる包含ブロックを疑似要素に閉じ込める。
 	&[data-position="default"][data-od-hc-blur],
 	&[data-od-hc-preview~="blur"],
-	&[data-od-hc-blur]:not([data-od-hc-ready]) > .od-hc-positioner {
+	&[data-od-hc-blur]:not([data-od-hc-ready]) > .od-hc-positioner.od-hc-appearance {
 		position: relative;
 	}
 
 	&.od-hc-appearance[data-od-hc-blur],
 	&.od-hc-appearance[data-od-hc-preview~="blur"],
-	&[data-od-hc-blur] > .od-hc-positioner {
+	&[data-od-hc-blur] > .od-hc-positioner.od-hc-appearance {
 		isolation: isolate;
 
 		&::before {
@@ -101,7 +105,7 @@
 	@media (prefers-reduced-motion: no-preference) {
 
 		&.od-hc-appearance[data-od-hc-transition],
-		&[data-od-hc-transition] > .od-hc-positioner {
+		&[data-od-hc-transition] > .od-hc-positioner.od-hc-appearance {
 			transition: background-color var(--od-hc-transition-duration) ease, color var(--od-hc-transition-duration) ease;
 
 			&::before {

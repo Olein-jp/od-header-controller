@@ -3,9 +3,9 @@ import { watchScrollTargets } from './scroll-target';
 const selector = '.wp-block-od-header-controller-header-controller';
 const scrollHeaders = [];
 const topHeaders = [];
+const targetHeaders = [];
 const adminBar = document.getElementById( 'wpadminbar' );
 const observedHeaders = new Map();
-const targetHeaders = [];
 let refreshScrollTarget;
 const observer =
 	typeof window.ResizeObserver === 'function'
@@ -13,7 +13,7 @@ const observer =
 				for ( const { target } of entries ) {
 					if ( target === adminBar ) {
 						refreshGeometry();
-					} else {
+					} else if ( observedHeaders.has( target ) ) {
 						const root = observedHeaders.get( target );
 						if ( root.dataset.overlay === 'false' ) {
 							updateHeight( root, target );
@@ -90,52 +90,138 @@ function refreshGeometry() {
 	refreshScrollTarget?.();
 }
 
-for ( const root of document.querySelectorAll( selector ) ) {
-	const { position, placement, overlay, odHcThreshold } = root.dataset;
+const headers = Array.from( document.querySelectorAll( selector ), ( root ) => {
+	const { position, odHcThreshold } = root.dataset;
 	if ( odHcThreshold !== undefined ) {
 		scrollHeaders.push( { root, threshold: Number( odHcThreshold ) } );
 	}
+	return {
+		root,
+		positioner: root.querySelector( ':scope > .od-hc-positioner' ),
+		basePosition: position,
+		baseOffset: root.style.getPropertyValue( '--od-hc-offset' ),
+		responsive: root.hasAttribute( 'data-od-hc-responsive' ),
+		adjustsTargets: root.hasAttribute( 'data-od-hc-target-offset' ),
+	};
+} );
 
-	const positioner = root.querySelector( ':scope > .od-hc-positioner' );
-	if ( positioner && ( overlay === 'true' || observer ) ) {
-		root.setAttribute( 'data-od-hc-ready', '' );
+const hasResponsiveHeaders = headers.some( ( header ) => header.responsive );
+const mobile = hasResponsiveHeaders
+	? window.matchMedia( '(max-width: 600px)' )
+	: null;
+const tablet = hasResponsiveHeaders
+	? window.matchMedia( '(max-width: 782px)' )
+	: null;
+let currentViewport;
 
-		const adjustsTargets =
-			position === 'fixed' &&
-			placement === 'top' &&
-			root.hasAttribute( 'data-od-hc-target-offset' );
-		if ( adjustsTargets ) {
-			targetHeaders.push( positioner );
-		}
-		if ( observer && ( overlay === 'false' || adjustsTargets ) ) {
-			observedHeaders.set( positioner, root );
-			observer.observe( positioner, { box: 'border-box' } );
-		}
+function applyViewport(
+	{ root, positioner, basePosition, baseOffset },
+	viewport
+) {
+	const overridePosition = root.getAttribute(
+		`data-od-hc-${ viewport }-position`
+	);
+	const overrideOffset = root.getAttribute(
+		`data-od-hc-${ viewport }-offset`
+	);
+	const position = overridePosition ?? basePosition;
+	const positioned = position === 'fixed' || position === 'absolute';
+	const { odHcPlacement, odHcOverlay } = root.dataset;
+
+	root.dataset.position = position;
+	if ( position === 'default' ) {
+		delete root.dataset.placement;
+	} else {
+		root.dataset.placement = odHcPlacement;
 	}
-
-	if (
-		adminBar &&
-		placement === 'top' &&
-		( position === 'sticky' || root.hasAttribute( 'data-od-hc-ready' ) )
-	) {
-		topHeaders.push( { root, positioner: positioner ?? root } );
+	if ( positioned ) {
+		root.dataset.overlay = odHcOverlay;
+	} else {
+		delete root.dataset.overlay;
 	}
+	root.style.setProperty( '--od-hc-offset', overrideOffset ?? baseOffset );
+	root.style.removeProperty( '--od-hc-admin-offset' );
+	root.classList.toggle( 'od-hc-appearance', ! positioned );
+	positioner?.style.removeProperty( '--od-hc-admin-offset' );
+	positioner?.classList.toggle( 'od-hc-appearance', positioned );
 }
 
-if ( targetHeaders.length ) {
+function refreshViewport() {
+	const largerViewport = tablet?.matches ? 'tablet' : 'desktop';
+	const viewport = mobile?.matches ? 'mobile' : largerViewport;
+	if ( currentViewport !== viewport ) {
+		currentViewport = viewport;
+		topHeaders.length = 0;
+		targetHeaders.length = 0;
+
+		for ( const header of headers ) {
+			const { root, positioner, responsive, adjustsTargets } = header;
+			if ( responsive ) {
+				applyViewport( header, viewport );
+			}
+
+			const { position, placement, overlay } = root.dataset;
+			const outOfFlow = position === 'fixed' || position === 'absolute';
+			const ready = Boolean(
+				positioner && outOfFlow && ( overlay === 'true' || observer )
+			);
+			const reservesSpace = ready && overlay === 'false';
+			const adjusts =
+				ready &&
+				adjustsTargets &&
+				position === 'fixed' &&
+				placement === 'top';
+
+			root.toggleAttribute( 'data-od-hc-ready', ready );
+			if ( ! reservesSpace ) {
+				root.style.removeProperty( '--od-hc-header-height' );
+			}
+
+			if ( observer && ( reservesSpace || adjusts ) ) {
+				if ( ! observedHeaders.has( positioner ) ) {
+					observedHeaders.set( positioner, root );
+					observer.observe( positioner, { box: 'border-box' } );
+				}
+			} else if ( observedHeaders.delete( positioner ) ) {
+				observer.unobserve( positioner );
+			}
+
+			if ( adjusts ) {
+				targetHeaders.push( positioner );
+			}
+			if (
+				adminBar &&
+				placement === 'top' &&
+				( position === 'sticky' || ready )
+			) {
+				topHeaders.push( {
+					root,
+					positioner: outOfFlow ? positioner : root,
+				} );
+			}
+		}
+	}
+	refreshGeometry();
+}
+
+if ( headers.some( ( header ) => header.adjustsTargets ) ) {
 	refreshScrollTarget = watchScrollTargets( targetHeaders, selector );
 }
 
-refreshGeometry();
+refreshViewport();
+mobile?.addEventListener( 'change', refreshViewport );
+tablet?.addEventListener( 'change', refreshViewport );
 
-if ( topHeaders.length ) {
+const watchesAdminBar =
+	adminBar && ( topHeaders.length || hasResponsiveHeaders );
+if ( watchesAdminBar ) {
 	observer?.observe( adminBar );
 }
-if ( topHeaders.length || targetHeaders.length ) {
+if ( watchesAdminBar || refreshScrollTarget ) {
 	window.addEventListener( 'resize', refreshGeometry );
 }
 
-if ( scrollHeaders.length || topHeaders.length ) {
+if ( scrollHeaders.length || watchesAdminBar ) {
 	let frame;
 	window.addEventListener(
 		'scroll',
@@ -151,4 +237,4 @@ if ( scrollHeaders.length || topHeaders.length ) {
 	);
 }
 
-window.addEventListener( 'pageshow', refreshGeometry );
+window.addEventListener( 'pageshow', refreshViewport );

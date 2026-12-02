@@ -70,6 +70,16 @@ function appearance_values( $appearance ) {
 }
 
 /**
+ * 配置オフセットとして許可する長さを返す。
+ *
+ * @param mixed $value 保存されている長さ.
+ * @return string|null
+ */
+function position_offset( $value ) {
+	return is_string( $value ) && preg_match( '/\A-?(?:\d{1,6}(?:\.\d{1,4})?|\.\d{1,4})(?:px|rem|em)\z/', $value ) ? $value : null;
+}
+
+/**
  * 指定された設定を保存済み HTML のルートに付与する。
  *
  * @param array  $attributes ブロック属性.
@@ -82,20 +92,53 @@ function render_header( $attributes, $content ) {
 		return $content;
 	}
 
-	$position = $attributes['positionType'] ?? 'default';
-	if ( ! in_array( $position, array( 'default', 'sticky', 'fixed', 'absolute' ), true ) ) {
+	$positions = array( 'default', 'sticky', 'fixed', 'absolute' );
+	$position  = $attributes['positionType'] ?? 'default';
+	if ( ! in_array( $position, $positions, true ) ) {
 		$position = 'default';
 	}
+
+	$placement      = 'bottom' === ( $attributes['placement'] ?? null ) ? 'bottom' : 'top';
+	$overlay        = true === ( $attributes['overlayContent'] ?? false ) ? 'true' : 'false';
+	$positioned     = in_array( $position, array( 'fixed', 'absolute' ), true );
+	$has_positioner = $positioned;
+	$has_placement  = 'default' !== $position;
+	$has_overrides  = false;
+	$variables      = array();
+
+	foreach ( array( 'tablet', 'mobile' ) as $viewport ) {
+		$override = $attributes['responsivePosition'][ $viewport ] ?? array();
+		if ( ! is_array( $override ) ) {
+			continue;
+		}
+
+		$mode   = $override['position'] ?? null;
+		$offset = position_offset( $override['offset'] ?? null );
+
+		if ( in_array( $mode, $positions, true ) ) {
+			$root->set_attribute( 'data-od-hc-' . $viewport . '-position', $mode );
+			$has_positioner = $has_positioner || in_array( $mode, array( 'fixed', 'absolute' ), true );
+			$has_placement  = $has_placement || 'default' !== $mode;
+			$has_overrides  = true;
+		}
+		if ( null !== $offset ) {
+			$root->set_attribute( 'data-od-hc-' . $viewport . '-offset', $offset );
+			$has_overrides = true;
+		}
+	}
+
+	if ( $has_overrides ) {
+		$root->set_attribute( 'data-od-hc-responsive', true );
+		$root->set_attribute( 'data-od-hc-placement', $placement );
+		$root->set_attribute( 'data-od-hc-overlay', $overlay );
+	}
 	$root->set_attribute( 'data-position', $position );
-	$variables  = array();
-	$positioned = in_array( $position, array( 'fixed', 'absolute' ), true );
-
 	if ( 'default' !== $position ) {
-		$placement = 'bottom' === ( $attributes['placement'] ?? null ) ? 'bottom' : 'top';
 		$root->set_attribute( 'data-placement', $placement );
-
-		$offset = $attributes['offset'] ?? '0px';
-		if ( is_string( $offset ) && preg_match( '/\A-?(?:\d{1,6}(?:\.\d{1,4})?|\.\d{1,4})(?:px|rem|em)\z/', $offset ) ) {
+	}
+	if ( $has_placement ) {
+		$offset = position_offset( $attributes['offset'] ?? '0px' );
+		if ( null !== $offset ) {
 			$variables['offset'] = $offset;
 		}
 		$z_index = bounded_integer( $attributes['zIndex'] ?? null, 2147483647, -2147483648 );
@@ -105,7 +148,7 @@ function render_header( $attributes, $content ) {
 	}
 
 	if ( $positioned ) {
-		$root->set_attribute( 'data-overlay', true === ( $attributes['overlayContent'] ?? false ) ? 'true' : 'false' );
+		$root->set_attribute( 'data-overlay', $overlay );
 	}
 
 	if ( true === ( $attributes['targetOffsetEnabled'] ?? false ) ) {
@@ -160,13 +203,16 @@ function render_header( $attributes, $content ) {
 
 	if ( ! $positioned ) {
 		$root->add_class( 'od-hc-appearance' );
+	}
+	if ( ! $has_positioner ) {
 		return $root->get_updated_html();
 	}
 
-	// 保存時の単一 div は維持し、領域確保が必要な配置のみに内側要素を付ける.
-	$wrapped = preg_replace(
+	// 固定・絶対配置を使用する可能性がある場合にだけ、内側要素を付ける.
+	$positioner_class = $positioned ? 'od-hc-positioner od-hc-appearance' : 'od-hc-positioner';
+	$wrapped          = preg_replace(
 		'/\A(\s*<div\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>)(.*)(<\/div>\s*)\z/is',
-		'$1<div class="od-hc-positioner od-hc-appearance">$2</div>$3',
+		'$1<div class="' . $positioner_class . '">$2</div>$3',
 		$root->get_updated_html(),
 		1
 	);

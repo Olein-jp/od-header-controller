@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: OD Header Controller 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/od-header-"
 "controller\n"
-"POT-Creation-Date: 2026-12-02T04:44:38+00:00\n"
+"POT-Creation-Date: 2026-12-02T04:49:36+00:00\n"
 "PO-Revision-Date: 2026-12-02 13:00+0900\n"
 "Last-Translator: OD Header Controller contributors\n"
 "Language-Team: Japanese\n"
@@ -94,31 +94,110 @@ msgid ""
 "background."
 msgstr "背景が透明または半透明の場合に、ぼかしが見えます。"
 
-#: src/header-controller/edit.js:40
-msgid "Position"
-msgstr "配置"
+#: src/header-controller/edit.js:59
+msgid "Preview State"
+msgstr "プレビュー状態"
 
-#: src/header-controller/edit.js:45
-msgid "Position type"
-msgstr "配置方式"
+#: src/header-controller/edit.js:62
+msgid "Initial"
+msgstr "初期状態"
 
-#: src/header-controller/edit.js:50
+#: src/header-controller/edit.js:67
+msgid "Scrolled"
+msgstr "スクロール後"
+
+#: src/header-controller/edit.js:81
+msgid "Scroll State"
+msgstr "スクロール状態"
+
+#: src/header-controller/edit.js:86
+msgid "Enable Scroll State"
+msgstr "スクロール状態を有効にする"
+
+#: src/header-controller/edit.js:100
+msgid "Scroll threshold (px)"
+msgstr "スクロールのしきい値（px）"
+
+#: src/header-controller/edit.js:117
+msgid "Initial Appearance"
+msgstr "初期状態の外観"
+
+#: src/header-controller/edit.js:126
+msgid "Scrolled Appearance"
+msgstr "スクロール後の外観"
+
+#: src/header-controller/edit.js:136
+msgid "Transition"
+msgstr "トランジション"
+
+#: src/header-controller/edit.js:142
+msgid "Enable transition"
+msgstr "トランジションを有効にする"
+
+#: src/header-controller/edit.js:157
+msgid "Duration (ms)"
+msgstr "切り替え時間（ms）"
+
+#: src/header-controller/position-controls.js:14
 msgid "Default"
 msgstr "通常"
 
-#: src/header-controller/edit.js:54
+#: src/header-controller/position-controls.js:15
 msgid "Sticky"
 msgstr "スクロール追従"
 
-#: src/header-controller/edit.js:58
+#: src/header-controller/position-controls.js:16
 msgid "Fixed"
 msgstr "画面に固定"
 
-#: src/header-controller/edit.js:62
+#: src/header-controller/position-controls.js:17
 msgid "Absolute"
 msgstr "絶対配置"
 
-#: src/header-controller/edit.js:72
+#: src/header-controller/position-controls.js:36
+msgid "Offset"
+msgstr "オフセット"
+
+#: src/header-controller/position-controls.js:51
+msgid "Offset unit"
+msgstr "オフセットの単位"
+
+#: src/header-controller/position-controls.js:65
+msgid "Tablet (601–782px)"
+msgstr "タブレット（601〜782px）"
+
+#: src/header-controller/position-controls.js:66
+msgid "Mobile (up to 600px)"
+msgstr "モバイル（600px 以下）"
+
+#: src/header-controller/position-controls.js:87
+msgid "Responsive position"
+msgstr "画面幅別の配置"
+
+#: src/header-controller/position-controls.js:92
+msgid ""
+"Each width inherits the base settings for fields left unset. Placement, "
+"stacking order, and overlay are shared."
+msgstr "未指定の項目は基本設定を引き継ぎます。配置位置、重なり順、重ね合わせは共通です。"
+
+#: src/header-controller/position-controls.js:105
+#: src/header-controller/position-controls.js:188
+msgid "Position type"
+msgstr "配置方式"
+
+#: src/header-controller/position-controls.js:113
+msgid "Inherit position"
+msgstr "基本の配置方式を引き継ぐ"
+
+#: src/header-controller/position-controls.js:130
+msgid "Override offset"
+msgstr "オフセットを変更する"
+
+#: src/header-controller/position-controls.js:183
+msgid "Position"
+msgstr "配置"
+
+#: src/header-controller/position-controls.js:198
 msgid ""
 "Open the front end to check placement. Ancestor layout and overflow can "
 "affect positioning."
@@ -126,95 +205,45 @@ msgstr ""
 "公開ページで実際の配置を確認してください。祖先要素のレイアウトやはみ出しの設"
 "定が配置に影響します。"
 
-#: src/header-controller/edit.js:80
+#: src/header-controller/position-controls.js:206
 msgid "Placement"
 msgstr "配置位置"
 
-#: src/header-controller/edit.js:85
+#: src/header-controller/position-controls.js:214
 msgid "Top"
 msgstr "上端"
 
-#: src/header-controller/edit.js:89
+#: src/header-controller/position-controls.js:221
 msgid "Bottom"
 msgstr "下端"
 
-#: src/header-controller/edit.js:106
-msgid "Offset"
-msgstr "オフセット"
-
-#: src/header-controller/edit.js:123
-msgid "Offset unit"
-msgstr "オフセットの単位"
-
-#: src/header-controller/edit.js:143
+#: src/header-controller/position-controls.js:244
 msgid "Z-index"
 msgstr "重なり順（z-index）"
 
-#: src/header-controller/edit.js:144
+#: src/header-controller/position-controls.js:248
 msgid "Try 100 if the header appears beneath other content."
 msgstr "ヘッダーがほかのコンテンツの背後に隠れる場合は、100 を試してください。"
 
-#: src/header-controller/edit.js:170
+#: src/header-controller/position-controls.js:274
 msgid "Reset z-index"
 msgstr "重なり順をリセット"
 
-#: src/header-controller/edit.js:177
+#: src/header-controller/position-controls.js:284
 msgid "Overlay Content"
 msgstr "コンテンツに重ねる"
 
-#: src/header-controller/edit.js:190
+#: src/header-controller/position-controls.js:297
 msgid "Keep anchors and focus visible"
 msgstr "アンカーとフォーカスを見える位置にする"
 
-#: src/header-controller/edit.js:194
+#: src/header-controller/position-controls.js:301
 msgid ""
 "Scroll covered anchor links, skip-link destinations, and keyboard focus "
 "below this fixed header."
-msgstr "固定ヘッダーに隠れるアンカー、スキップリンクの移動先、キーボードフォーカスをヘッダーの直下に補正します。"
-
-#: src/header-controller/edit.js:247
-msgid "Preview State"
-msgstr "プレビュー状態"
-
-#: src/header-controller/edit.js:250
-msgid "Initial"
-msgstr "初期状態"
-
-#: src/header-controller/edit.js:255
-msgid "Scrolled"
-msgstr "スクロール後"
-
-#: src/header-controller/edit.js:269
-msgid "Scroll State"
-msgstr "スクロール状態"
-
-#: src/header-controller/edit.js:274
-msgid "Enable Scroll State"
-msgstr "スクロール状態を有効にする"
-
-#: src/header-controller/edit.js:288
-msgid "Scroll threshold (px)"
-msgstr "スクロールのしきい値（px）"
-
-#: src/header-controller/edit.js:305
-msgid "Initial Appearance"
-msgstr "初期状態の外観"
-
-#: src/header-controller/edit.js:314
-msgid "Scrolled Appearance"
-msgstr "スクロール後の外観"
-
-#: src/header-controller/edit.js:324
-msgid "Transition"
-msgstr "トランジション"
-
-#: src/header-controller/edit.js:330
-msgid "Enable transition"
-msgstr "トランジションを有効にする"
-
-#: src/header-controller/edit.js:345
-msgid "Duration (ms)"
-msgstr "切り替え時間（ms）"
+msgstr ""
+"固定ヘッダーに隠れるアンカー、スキップリンクの移動先、キーボードフォーカスを"
+"ヘッダーの直下に補正します。"
 
 #: src/header-controller/block.json
 msgctxt "block title"

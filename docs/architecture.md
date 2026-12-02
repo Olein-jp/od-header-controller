@@ -25,6 +25,8 @@ WordPress 7.1.5 の単位付き入力は `__experimentalUnitControl` で公開�
 
 ブロックメタデータの `style` と `viewScript` でアセットを登録する。スクロールはページで共有する passive listener とアニメーションフレームで処理する。しきい値をまたいだ場合だけ状態属性を書き換える。Fixed / Absolute で領域を確保する場合は、positioner を ResizeObserver で計測し、ルートの最小高を更新する。管理バーに対しては表示位置を測り、上端配置に反映する。
 
+画面幅別の設定はブロックコメントに保存し、既存の保存マークアップを維持する。幅の境界をまたぐと `matchMedia()` で配置とオフセットを切り替え、領域の計測、管理バー、アンカー補正の対象を更新する。固定・絶対配置を使える設定では共通の内側要素を用意し、通常・Sticky の幅では `display: contents` にする。
+
 背景の不透明度は `color-mix()` で調整する。ぼかしはクリックを受け取らない疑似要素に適用し、コアナビゲーションのモーダルに対して新しい固定配置の包含ブロックを作らない。状態のトランジションは背景色、文字色、ぼかしを対象とし、システムの動きを減らす設定に従う。
 
 - [ブロックメタデータとアセット](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/)

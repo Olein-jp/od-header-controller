@@ -354,6 +354,18 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 		'rgba(0, 0, 0, 0)'
 	);
 
+	await page
+		.getByRole( 'region', { name: 'Editor settings' } )
+		.getByRole( 'tab', { name: 'Settings' } )
+		.click();
+	await page.getByRole( 'button', { name: 'Responsive position' } ).click();
+	const mobile = page.getByRole( 'group', { name: 'Mobile (up to 600px)' } );
+	await mobile
+		.getByLabel( 'Position type', { exact: true } )
+		.selectOption( 'default' );
+	await mobile.getByLabel( 'Override offset', { exact: true } ).check();
+	await mobile.getByLabel( 'Offset', { exact: true } ).fill( '12' );
+
 	await page.evaluate( async ( templateId ) => {
 		const { data, blocks } = window.wp;
 		const content = blocks.serialize(
@@ -383,6 +395,7 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 			wrapper.innerBlocks[ 0 ].name,
 			wrapper.attributes.initialAppearance.backgroundColor.type,
 			wrapper.attributes.preview,
+			wrapper.attributes.responsivePosition.mobile,
 		];
 	} );
 	expect( saved ).toEqual( [
@@ -391,6 +404,7 @@ test( 'inserts, saves and reloads a wrapped template part in the Site Editor', a
 		'core/template-part',
 		'transparent',
 		undefined,
+		{ position: 'default', offset: '12px' },
 	] );
 } );
 
@@ -483,4 +497,67 @@ test( 'keeps keyboard focus and anchors visible as headers resize and the mobile
 	await expect
 		.poll( () => distanceFromFixedHeaders( page, '#focus-target' ) )
 		.toBeGreaterThanOrEqual( -1 );
+} );
+
+test( 'recalculates responsive position, reserved space, and the admin bar at width boundaries', async ( {
+	page,
+} ) => {
+	await logIn( page, 'responsive' );
+	await page.setViewportSize( { width: 783, height: 720 } );
+	await page.goto( fixture( 'responsive' ) );
+	const root = page.locator( rootSelector );
+	const positioner = root.locator( '.od-hc-positioner' );
+
+	for ( const width of [ 783, 782, 601, 600, 390, 320, 783 ] ) {
+		await page.setViewportSize( { width, height: 720 } );
+		if ( width > 782 ) {
+			await expect( root ).toHaveAttribute( 'data-position', 'fixed' );
+			await expect( positioner ).toHaveCSS( 'position', 'fixed' );
+			await expect
+				.poll( async () => {
+					const header = await positioner.boundingBox();
+					const bar = await page
+						.locator( '#wpadminbar' )
+						.boundingBox();
+					return header.y - bar.y - bar.height;
+				} )
+				.toBeCloseTo( 12 );
+			await expect
+				.poll( async () => ( await root.boundingBox() ).height )
+				.toBeCloseTo( ( await positioner.boundingBox() ).height );
+		} else if ( width > 600 ) {
+			await expect( root ).toHaveCSS( 'position', 'sticky' );
+			await expect( root ).toHaveCSS( '--od-hc-offset', '2rem' );
+			await expect( positioner ).toHaveCSS( 'display', 'contents' );
+			await expect( root ).not.toHaveAttribute( 'data-overlay' );
+		} else {
+			await expect( root ).toHaveAttribute( 'data-position', 'default' );
+			await expect( root ).toHaveCSS( 'position', 'static' );
+			await expect( positioner ).toHaveCSS( 'display', 'contents' );
+			await expect( root ).not.toHaveAttribute( 'data-placement' );
+			await expect( root ).not.toHaveAttribute( 'data-od-hc-ready' );
+		}
+	}
+} );
+
+test( 'inherits each unset responsive field and moves the appearance with the active position', async ( {
+	page,
+} ) => {
+	await page.setViewportSize( { width: 768, height: 720 } );
+	await page.goto( fixture( 'responsive-inherit' ) );
+	const root = page.locator( rootSelector );
+	const positioner = root.locator( '.od-hc-positioner' );
+	await expect( root ).toHaveAttribute( 'data-position', 'default' );
+	await expect( root ).toHaveCSS( 'background-color', 'rgb(170, 187, 204)' );
+	await page.setViewportSize( { width: 390, height: 720 } );
+	await expect( root ).toHaveAttribute( 'data-position', 'fixed' );
+	await expect( root ).toHaveAttribute( 'data-overlay', 'true' );
+	await expect( positioner ).toHaveCSS( 'top', '14px' );
+	await expect( positioner ).toHaveCSS(
+		'background-color',
+		'rgb(170, 187, 204)'
+	);
+	await expect
+		.poll( async () => ( await root.boundingBox() ).height )
+		.toBe( 0 );
 } );

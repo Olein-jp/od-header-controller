@@ -122,6 +122,28 @@ $cases    = array(
 		array( 'positionType' => 'fixed', 'zIndex' => 101, 'overlayContent' => true, 'targetOffsetEnabled' => true, 'offset' => '20px' ),
 		'<!-- wp:paragraph --><p style="margin:0;padding:30px 0">Second fixed header</p><!-- /wp:paragraph -->'
 	) . '<!-- wp:spacer {"height":"250px"} --><div style="height:250px" aria-hidden="true" class="wp-block-spacer"></div><!-- /wp:spacer -->',
+	'responsive'       => od_hc_fixture_wrapper(
+		array(
+			'positionType'       => 'fixed',
+			'offset'             => '12px',
+			'zIndex'             => 100,
+			'responsivePosition' => array(
+				'tablet' => array( 'position' => 'sticky', 'offset' => '2rem' ),
+				'mobile' => array( 'position' => 'default' ),
+			),
+		),
+		$header
+	),
+	'responsive-inherit' => od_hc_fixture_wrapper(
+		array(
+			'offset'             => '14px',
+			'zIndex'             => 100,
+			'overlayContent'     => true,
+			'responsivePosition' => array( 'mobile' => array( 'position' => 'fixed' ) ),
+			'initialAppearance'  => array( 'backgroundColor' => array( 'type' => 'custom', 'value' => '#aabbcc' ) ),
+		),
+		$header
+	),
 	'editor'           => $header,
 	'unused'           => '',
 );

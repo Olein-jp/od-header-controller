@@ -21,6 +21,10 @@ WordPress 7.1 以降、PHP 7.4 以降のブロックテーマに対応します�
 | ヘッダーの高さ分だけ領域を確保 | Fixed で「コンテンツに重ねる」をオフにする |
 | ページ上部に重ねて一緒にスクロール | Absolute で「コンテンツに重ねる」をオンにする |
 
+### 画面幅別の配置
+
+設定タブの「画面幅別の配置」で、タブレット（601〜782px）とモバイル（600px 以下）の配置方式とオフセットを個別に変更できます。未指定項目と 783px 以上の表示には基本設定が適用されます。配置位置、重なり順、重ね合わせは共通です。画面幅の判定には JavaScript が必要です。
+
 ### 配置と外観の注意点
 
 - Sticky は祖先要素の `overflow`、高さ、スクロールコンテナーやグリッドの設定に影響されます。Fixed や Absolute も `transform`、`filter`、`contain` などで基準となる要素が変わります。領域を確保する場合、その領域はブロックを挿入した場所にできます。
@@ -43,7 +47,7 @@ WordPress 7.1 以降、PHP 7.4 以降のブロックテーマに対応します�
 | `data-overlay` | Fixed または Absolute のときに `true` または `false` |
 | `data-scroll-state` | 有効時に `initial` または `scrolled` |
 
-各インスタンスに付く公開 CSS Custom Properties は `--od-hc-offset`、`--od-hc-z-index`、`--od-hc-header-height`、`--od-hc-transition-duration` です。高さは領域を確保する Fixed / Absolute で計測されます。状態別の値は `--od-hc-initial-*` と `--od-hc-scrolled-*` の `background-color`、`background-opacity`、`color`、`backdrop-blur` です。不透明度は百分率です。
+画面幅を切り替えると、公開属性は現在の配置に更新されます。各インスタンスに付く公開 CSS Custom Properties は `--od-hc-offset`、`--od-hc-z-index`、`--od-hc-header-height`、`--od-hc-transition-duration` です。高さは領域を確保する Fixed / Absolute で計測されます。状態別の値は `--od-hc-initial-*` と `--od-hc-scrolled-*` の `background-color`、`background-opacity`、`color`、`backdrop-blur` です。不透明度は百分率です。
 
 ```css
 .wp-block-od-header-controller-header-controller[data-scroll-state="scrolled"]
