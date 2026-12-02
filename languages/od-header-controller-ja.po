@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OD Header Controller 0.0.0\n"
+"PO-Revision-Date: 2026-12-02 00:00+0900\n"
+"Last-Translator: OD Header Controller contributors\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Description of the plugin
+#: od-header-controller.php
+msgid "A foundation for controlling the site header."
+msgstr "サイトのヘッダーを制御するための土台となるプラグインです。"

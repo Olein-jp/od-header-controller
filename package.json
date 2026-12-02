@@ -1,0 +1,17 @@
+{
+	"name": "od-header-controller",
+	"private": true,
+	"engines": {
+		"node": ">=22.13.0"
+	},
+	"scripts": {
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"env:status": "wp-env status",
+		"i18n:pot": "wp-env run cli --env-cwd=wp-content/plugins/od-header-controller wp i18n make-pot . languages/od-header-controller.pot --exclude=vendor,node_modules --headers='{\"Report-Msgid-Bugs-To\":\"https://github.com/Olein-jp/od-header-controller/issues\"}'",
+		"i18n:mo": "wp-env run cli --env-cwd=wp-content/plugins/od-header-controller wp i18n make-mo languages"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^12.2.0"
+	}
+}

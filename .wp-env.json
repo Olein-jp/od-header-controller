@@ -1,0 +1,8 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"plugins": ["."],
+	"autoPort": true,
+	"config": {
+		"WP_DEBUG": true
+	}
+}

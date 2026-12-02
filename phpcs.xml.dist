@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<ruleset name="OD Header Controller">
+	<file>od-header-controller.php</file>
+	<rule ref="WordPress">
+		<properties>
+			<property name="minimum_supported_wp_version" value="5.9"/>
+		</properties>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="od-header-controller"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="od_header_controller"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

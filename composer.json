@@ -1,0 +1,25 @@
+{
+	"name": "olein-jp/od-header-controller",
+	"description": "A foundation for controlling the site header.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=7.4",
+		"inc2734/wp-github-plugin-updater": "^3.1.17"
+	},
+	"require-dev": {
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"wp-coding-standards/wpcs": "^3.4"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"platform": {
+			"php": "7.4.0"
+		}
+	},
+	"scripts": {
+		"lint": "phpcs"
+	}
+}
