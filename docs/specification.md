@@ -1193,8 +1193,7 @@ PHP の静的検査についても Composer scripts などで実行可能にす�
 ### 24.1 WordPress バージョン
 
 - WordPress 7.1 系の最新安定版
-- WordPress 7.2 の最新 RC
-- WordPress 7.2 正式版の公開後に再検証
+- WordPress 7.2 系の最新安定版
 
 Gutenberg プラグインを導入しなくても動作することを必須とする。
 

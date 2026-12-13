@@ -153,6 +153,7 @@ test( 'restores state on anchor navigation and history traversal', async ( {
 test( 'keeps the core mobile menu usable with backdrop blur', async ( {
 	page,
 }, testInfo ) => {
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
 	for ( const width of [ 390, 320 ] ) {
 		await page.setViewportSize( { width, height: 720 } );
 		await page.goto( fixture( 'scrolled' ) + '#target' );
@@ -189,7 +190,8 @@ test( 'keeps the core mobile menu usable with backdrop blur', async ( {
 
 test( 'adjusts top placement for the admin bar and preserves bottom offset', async ( {
 	page,
-} ) => {
+	browserName,
+}, testInfo ) => {
 	await logIn( page, 'admin-bar' );
 	for ( const width of [ 1440, 1024, 783, 782, 768, 601, 600, 390, 320 ] ) {
 		await page.setViewportSize( { width, height: 780 } );
@@ -203,6 +205,12 @@ test( 'adjusts top placement for the admin bar and preserves bottom offset', asy
 				return ( await header.boundingBox() ).y - ( y + height );
 			} )
 			.toBeCloseTo( 0 );
+		if ( browserName === 'chromium' && [ 1440, 390 ].includes( width ) ) {
+			await page.screenshot( {
+				path: testInfo.outputPath( 'admin-bar-' + width + '.png' ),
+				animations: 'disabled',
+			} );
+		}
 		await page.evaluate( () => window.scrollTo( 0, 220 ) );
 		await expect
 			.poll( async () => {
@@ -228,6 +236,7 @@ test( 'captures the reference layouts', async ( {
 		browserName !== 'chromium',
 		'表示例の画像は Chromium で取得する。'
 	);
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
 	await page.setViewportSize( { width: 1440, height: 800 } );
 	for ( const scenario of [
 		'default',
@@ -276,6 +285,31 @@ test.describe( 'without JavaScript', () => {
 		await expect(
 			page.getByRole( 'button', { name: 'Open menu' } )
 		).toBeHidden();
+	} );
+} );
+
+test( 'keeps the template part visible after plugin deactivation', async ( {
+	page,
+	browserName,
+}, testInfo ) => {
+	const inactiveSite = process.env.OD_HC_TEST_DISABLED_URL;
+	test.skip(
+		! inactiveSite || browserName !== 'chromium',
+		'無効化済みのサイトを指定した場合に Chromium で確認する。'
+	);
+	await page.setViewportSize( { width: 1440, height: 800 } );
+	await page.goto( new URL( fixture( 'fixed' ), inactiveSite ).href );
+	const root = page.locator( rootSelector );
+	await expect( root.locator( 'header' ) ).toBeVisible();
+	await expect( root ).not.toHaveAttribute( 'data-position' );
+	await expect( root ).toHaveCSS( 'position', 'static' );
+	await expect(
+		root.getByRole( 'button', { name: 'Open menu' } )
+	).toBeVisible();
+	await expect( page.locator( '.od-hc-positioner' ) ).toHaveCount( 0 );
+	await page.screenshot( {
+		path: testInfo.outputPath( 'plugin-inactive.png' ),
+		animations: 'disabled',
 	} );
 } );
 

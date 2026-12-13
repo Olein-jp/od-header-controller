@@ -3,7 +3,7 @@
  * Plugin Name: OD Header Controller
  * Plugin URI: https://github.com/Olein-jp/od-header-controller
  * Description: Control the position and scroll appearance of an existing site header.
- * Version: 0.2.0
+ * Version: 0.2.1
  * Requires at least: 7.1
  * Requires PHP: 7.4
  * Author: Koji Kuno

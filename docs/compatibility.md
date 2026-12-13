@@ -2,18 +2,20 @@
 
 ## WordPress とテーマ
 
-WordPress 7.1.5 を安定版の検証対象とし、7.2 系は 7.2 RC4 を使用した。Gutenberg プラグインは追加していない。次の組み合わせで WordPress 統合テストと Playwright を実行した。
+2026 年 12 月 10 日に、Gutenberg プラグインを追加せず、WordPress 7.1 系と 7.2 系の最新正式版を検証した。Playwright 1.65.2 の Ubuntu 24.04（linux/amd64）イメージで E2E を実行した。
 
-| WordPress | ブロックテーマ | Playwright |
-|---|---|---|
-| 7.1.5 | Twenty Twenty-Five | 26 件成功 |
-| 7.2 RC4 | Ipsum（Twenty Twenty-Six） | 26 件成功 |
-| 7.2 RC4 | OD Header Controller Test（最小構成） | 26 件成功 |
+| WordPress | ブロックテーマ | 統合テスト | Playwright |
+|---|---|---|---|
+| 7.1.5 | Twenty Twenty-Five | 成功 | 57 件成功、6 件スキップ |
+| 7.2 | Twenty Twenty-Five | 成功 | 57 件成功、6 件スキップ |
+| 7.2 | Ipsum | 成功 | 57 件成功、6 件スキップ |
 
-各構成でサイトエディターの保存と基準画像の取得は Chromium のみで実行した。配布 ZIP のインストール、有効化、ブロック登録、日本語翻訳は独立した 7.1.5 環境で確認した。
+各構成でテンプレートパーツを包んだテンプレートをサイトエディターで保存し、再編集時にブロックの構造と設定が維持されることを確認した。無効化後の公開ページでは、通常の配置でテンプレートパーツとメニューが表示された。保存と再編集、無効化時の公開ページ、配置の比較画像の 3 項目は Chromium で実行したため、Firefox と WebKit ではそれぞれ 3 件をスキップした。比較画像は各構成で 18 枚取得した。
+
+PHP 7.4.33 の新規環境（WordPress 7.2、Ipsum）に `od-header-controller.zip` をインストールして有効化した。ブロックが登録され、公開ページで固定配置のヘッダーにテンプレートパーツとナビゲーションが表示されることを確認した。
 
 - [WordPress リリース一覧](https://wordpress.org/download/releases/)
-- [WordPress 7.2 RC4 の公開案内](https://wordpress.org/news/2026/12/wordpress-7-2-release-candidate-4/)
+- [WordPress 7.2 の公開案内](https://wordpress.org/news/2026/12/vince/)
 - [WordPress 7.2 Field Guide](https://make.wordpress.org/core/2026/11/20/wordpress-7-2-field-guide/)
 
 ## テーマのレイアウト
@@ -24,7 +26,18 @@ Sticky はラッパーの外側に適用する。Sticky が効かない場合は
 
 ## ブラウザーとアクセシビリティ
 
-Playwright の Chromium、Firefox、WebKit を使用する。テストには 1440、1024、768、390、320px と、管理バーの切り替え付近の 783、782、601、600px を含む。7.2 正式版、実機の iOS Safari／Android Chrome、デスクトップの Safari／Edge、スクリーンリーダーによる一連の操作、PHP 7.4 実行環境は別途検証対象とする。
+Playwright の Chromium、Firefox、WebKit では、1440、1024、768、390、320px と、管理バーの切り替え付近の 783、782、601、600px を検証した。以下は 2026 年 12 月 10〜14 日に WordPress 7.2 と Twenty Twenty-Five の組み合わせで行った追加検証の結果。
+
+| 種別 | 機種・OS | ブラウザー | 結果 |
+|---|---|---|---|
+| デスクトップ実機 | Mac16,13、macOS 15.7.3（24G419） | Microsoft Edge 158.0.4370.61 | ブラウザーを表示した状態で、1440px と 390px のメニューの開閉、管理バーとの位置関係、半透明とぼかしを確認 |
+| デスクトップ実機 | Mac16,13、macOS 15.7.3（24G419） | Safari 26.2（20623.1.14.18.4） | 未確認。WebDriver のリモートオートメーションが無効 |
+| モバイル実機 | iPhone / iPad | iOS / iPadOS Safari | 未確認。検証端末へのアクセスなし |
+| モバイル実機 | Android | Android Chrome | 未確認。検証端末へのアクセスなし |
+| エミュレーション | iPhone 15 プロファイル | Playwright WebKit 27.2 | メニューの開閉、管理バーとの位置関係、半透明とぼかしを確認 |
+| エミュレーション | Pixel 7 プロファイル | Playwright Chromium 159.0.8154.6 | メニューの開閉、管理バーとの位置関係、半透明とぼかしを確認 |
+
+残る実機確認では、WordPress 7.2 のテストサイトにログインし、`/?pagename=od-hc-scrolled` でメニューの開閉とリンク表示を確認する。ページ上部と 70px を超えてスクロールした位置で、ヘッダーと管理バーの重なり、背景の透明から半透明への変化、ぼかしを確認し、機種・OS・ブラウザーのバージョンと結果を記録する。スクリーンリーダーによる一連の操作も未確認。
 
 `color-mix()` 非対応の場合は指定した背景色を使用する。`backdrop-filter` 非対応の場合は背景色が維持される。ナビゲーションの開閉、フォーカス管理とアイコンの色はコアの実装に従う。内部ブロックやテーマが明示した文字・リンク色が優先される。
 

@@ -30,16 +30,26 @@ jobs:
       - run: npm run plugin:zip && unzip -tq od-header-controller.zip
 
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        wordpress: ['7.1.5', '7.2-RC4']
+        include:
+          - wordpress: '7.1.5'
+            theme: twentytwentyfive
+          - wordpress: '7.2'
+            theme: twentytwentyfive
+          - wordpress: '7.2'
+            theme: ipsum
     env:
       WP_ENV_CORE: https://wordpress.org/wordpress-${{ matrix.wordpress }}.zip
+      WP_ENV_PHP_VERSION: '8.3'
       WP_ENV_PORT: 8890
       WP_ENV_TESTS_PORT: 8891
       OD_HC_TEST_URL: http://localhost:8891
+      OD_HC_TEST_DISABLED_URL: http://localhost:8890
+      OD_HC_TEST_THEME: ${{ matrix.theme }}
+      PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.65.2-noble@sha256:3f936b2fe433744e8e63bb238a2659b9eb1fdd201d7aa65e4c43f2a84726f97c
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -50,13 +60,26 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npx playwright install --with-deps
       - run: npm run env:start
-      - run: npm run env:fixtures
-      - run: npm run test:e2e -- --workers=2
+      - name: Prepare the active and inactive test sites
+        run: |
+          npx wp-env run tests-cli wp plugin activate od-header-controller
+          npx wp-env run tests-cli wp theme activate "$OD_HC_TEST_THEME"
+          npx wp-env run tests-cli wp eval-file wp-content/plugins/od-header-controller/tests/integration/render.php
+          npx wp-env run tests-cli wp eval-file wp-content/plugins/od-header-controller/tests/integration/provision.php
+          npx wp-env run cli wp theme activate "$OD_HC_TEST_THEME"
+          npx wp-env run cli wp eval-file wp-content/plugins/od-header-controller/tests/integration/provision.php
+          npx wp-env run cli wp plugin deactivate od-header-controller
+      - name: Run E2E and capture reference layouts
+        run: |
+          docker run --rm --init --network host --ipc host \
+            --user "$(id -u):$(id -g)" -e HOME=/tmp -e CI \
+            -e OD_HC_TEST_URL -e OD_HC_TEST_DISABLED_URL -e OD_HC_TEST_THEME \
+            -v "$GITHUB_WORKSPACE:/work" -w /work "$PLAYWRIGHT_IMAGE" \
+            npm run test:e2e -- --workers=2
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
-          name: playwright-${{ matrix.wordpress }}
+          name: playwright-${{ matrix.wordpress }}-${{ matrix.theme }}
           path: test-results/
           if-no-files-found: ignore

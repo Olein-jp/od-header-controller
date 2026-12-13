@@ -2,7 +2,7 @@
 Contributors: olein
 Requires at least: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,10 @@ Wrap an existing header template part or a group of blocks in Header Controller.
 Upload the release ZIP under Plugins > Add Plugin > Upload Plugin. Activate it, then insert Header Controller in the Site Editor and move your existing header template part inside it.
 
 == Changelog ==
+
+= 0.2.1 =
+* Verified template editing and frontend rendering with WordPress 7.2, Ipsum, and Twenty Twenty-Five.
+* Verified ZIP installation and frontend rendering on PHP 7.4.
 
 = 0.2.0 =
 * Set header positioning and offsets by screen width, and show or hide the header based on scroll direction.
